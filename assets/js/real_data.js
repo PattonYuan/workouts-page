@@ -49801,6 +49801,26 @@ window.REALDATA = {
       "elevationM": 6,
       "avgHr": 114,
       "source": "coros"
+    },
+    {
+      "date": "2026-10-30",
+      "type": "walk",
+      "title": "健走",
+      "distanceKm": 2.5,
+      "movingTimeSec": 1995,
+      "elevationM": 6.0,
+      "avgHr": 114,
+      "source": "keep"
+    },
+    {
+      "date": "2026-10-31",
+      "type": "workout",
+      "title": "卷腹",
+      "distanceKm": 0.0,
+      "movingTimeSec": 104,
+      "elevationM": 0.0,
+      "avgHr": 0,
+      "source": "keep"
     }
   ],
   "checkins": [
@@ -53571,6 +53591,12 @@ window.REALDATA = {
       "date": "2026-09-17",
       "reps": 10,
       "sec": 39
+    },
+    {
+      "item": "situp",
+      "date": "2026-10-31",
+      "reps": 30,
+      "sec": 104
     }
   ]
 };
