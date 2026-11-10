@@ -49823,6 +49823,16 @@ window.REALDATA = {
       "source": "keep"
     },
     {
+      "date": "2026-10-31",
+      "type": "walk",
+      "title": "户外步行",
+      "distanceKm": 2.51,
+      "movingTimeSec": 1894,
+      "elevationM": 24.0,
+      "avgHr": 112,
+      "source": "keep"
+    },
+    {
       "date": "2026-11-02",
       "type": "walk",
       "title": "绍兴市 健走",
@@ -49833,6 +49843,16 @@ window.REALDATA = {
       "source": "coros"
     },
     {
+      "date": "2026-11-03",
+      "type": "walk",
+      "title": "户外行走",
+      "distanceKm": 1.05,
+      "movingTimeSec": 1056,
+      "elevationM": 0.0,
+      "avgHr": 0,
+      "source": "keep"
+    },
+    {
       "date": "2026-11-05",
       "type": "walk",
       "title": "绍兴市 健走",
@@ -49841,6 +49861,16 @@ window.REALDATA = {
       "elevationM": 6,
       "avgHr": 109,
       "source": "coros"
+    },
+    {
+      "date": "2026-11-06",
+      "type": "walk",
+      "title": "户外步行",
+      "distanceKm": 2.5,
+      "movingTimeSec": 1868,
+      "elevationM": 29.9,
+      "avgHr": 109,
+      "source": "keep"
     }
   ],
   "checkins": [
