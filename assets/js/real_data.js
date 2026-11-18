@@ -49911,6 +49911,16 @@ window.REALDATA = {
       "elevationM": 7,
       "avgHr": 173,
       "source": "coros"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "run",
+      "title": "E40+4ST",
+      "distanceKm": 6.44,
+      "movingTimeSec": 2700,
+      "elevationM": 6,
+      "avgHr": 175,
+      "source": "coros"
     }
   ],
   "checkins": [
