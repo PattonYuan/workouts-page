@@ -49955,22 +49955,22 @@ window.REALDATA = {
     {
       "date": "2026-11-20",
       "type": "walk",
-      "title": "健走",
+      "title": "绍兴市 健走",
       "distanceKm": 2.43,
       "movingTimeSec": 1799,
-      "elevationM": 4.0,
+      "elevationM": 4,
       "avgHr": 114,
-      "source": "keep"
+      "source": "coros"
     },
     {
       "date": "2026-11-21",
       "type": "walk",
-      "title": "健走",
+      "title": "绍兴市 健走",
       "distanceKm": 1.28,
       "movingTimeSec": 1034,
-      "elevationM": 4.0,
+      "elevationM": 4,
       "avgHr": 96,
-      "source": "keep"
+      "source": "coros"
     }
   ],
   "checkins": [
