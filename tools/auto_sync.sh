@@ -97,6 +97,38 @@ else
   echo "⚠️ 未检测到可用代理（Keep 拉取与 git 推送可能失败）"
 fi
 
+# 推送封装：认证类失败（GitHub token 过期/被撤销）重试无意义 —— 旧逻辑会拿
+# 同一个坏 token 重试 15 次 × 20s，每天白等 5 分钟且静默失败（2026-11-29 踩坑）。
+# 命中认证错误即短路、醒目告警并给出修复指引。返回 0=成功 1=重试耗尽 2=凭据失效。
+push_with_retry() {
+  local _okmsg="$1" _failmsg="$2" _out i
+  _out="$(mktemp /tmp/autosync_push.XXXXXX 2>/dev/null)" || _out="/tmp/autosync_push.$$"
+  for i in $(seq 1 15); do
+    if git push origin "$REMOTE_BRANCH" >"$_out" 2>&1; then
+      cat "$_out" >> "$PROJ/logs/auto_sync.log"
+      rm -f "$_out"
+      echo "    $_okmsg" | tee -a "$PROJ/logs/auto_sync.log"
+      return 0
+    fi
+    cat "$_out" >> "$PROJ/logs/auto_sync.log"
+    if /usr/bin/grep -qiE "Authentication failed|Invalid username or token|Bad credentials|Password authentication is not supported|The token in keyring is invalid" "$_out"; then
+      rm -f "$_out"
+      {
+        echo "    ╔═══════════════════════════════════════════════════════════════════╗"
+        echo "    ║ ❌ GitHub 凭据失效（token 过期/被撤销），已停止无意义重试           ║"
+        echo "    ║    修复：终端执行  gh auth login --web --git-protocol https          ║"
+        echo "    ║    登录后重跑本脚本即可补推滞留提交（无需改任何脚本）               ║"
+        echo "    ╚═══════════════════════════════════════════════════════════════════╝"
+      } | tee -a "$PROJ/logs/auto_sync.log"
+      return 2
+    fi
+    sleep 20
+  done
+  rm -f "$_out"
+  echo "    $_failmsg" | tee -a "$PROJ/logs/auto_sync.log"
+  return 1
+}
+
 echo "=============================="
 echo "[$TS] 开始自动同步"
 echo "=============================="
@@ -186,14 +218,9 @@ else
       echo "    ⚠️ 未检测到本机代理（Clash/Shadowrocket 未运行？），已提交本地，待代理开启后重跑可补推"
     else
       echo "    通过代理 127.0.0.1:$PROXY_PORT 推送中 ..."
-      ok=0
-      for i in $(seq 1 15); do
-        if git push origin "$REMOTE_BRANCH" >> "$PROJ/logs/auto_sync.log" 2>&1; then
-          ok=1; echo "    ✅ 推送成功，GitHub Pages 将重新部署"; break
-        fi
-        sleep 20
-      done
-      [ "$ok" = "0" ] && echo "    ⚠️ 推送失败（代理 502 或不稳），本地已提交，可稍后手动 git push"
+      push_with_retry \
+        "✅ 推送成功，GitHub Pages 将重新部署" \
+        "⚠️ 推送失败（代理 502 或不稳），本地已提交，可稍后手动 git push" || true
     fi
   else
     echo "    ℹ️ 已跳过推送（--no-push）"
@@ -209,14 +236,9 @@ if [ "$_ahead" != "0" ] && [ "$PUSH" = "1" ]; then
     echo "    ⚠️ 存在 $_ahead 个未推送提交，但当前无可用代理，稍后重跑可补推"
   else
     echo "    存在 $_ahead 个未推送提交，通过代理补推 ..."
-    ok=0
-    for i in $(seq 1 15); do
-      if git push origin "$REMOTE_BRANCH" >> "$PROJ/logs/auto_sync.log" 2>&1; then
-        ok=1; echo "    ✅ 补推成功"; break
-      fi
-      sleep 20
-    done
-    [ "$ok" = "0" ] && echo "    ⚠️ 补推失败（代理 502 或不稳），可稍后重跑"
+    push_with_retry \
+      "✅ 补推成功" \
+      "⚠️ 补推失败（代理 502 或不稳），可稍后重跑" || true
   fi
 else
   echo "    ✅ 本地与远端一致，无需补推"
