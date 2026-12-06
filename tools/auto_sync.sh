@@ -73,6 +73,10 @@ detect_proxy() {
       if proxy_ok "$code"; then echo "$p"; return; fi
     fi
   done
+  # 4) TUN 模式（Clash/Mihomo 全局接管，不监听任何本地端口）：curl 绕过环境变量直连探测。
+  #    直连可达则返回标记 direct —— 此时 git/Keep 都走系统 TUN，无需设置任何代理变量。
+  code=$(curl -s -o /dev/null -w "%{http_code}" --noproxy '*' --connect-timeout 5 --max-time 12 https://github.com 2>/dev/null)
+  if proxy_ok "$code"; then echo "direct"; return; fi
 }
 PROXY_PORT="$(detect_proxy)"
 # 首次未检测到则温和重试：登录后代理 app（MyClash 等）常晚几秒才监听端口，
@@ -87,7 +91,11 @@ if [ -z "$PROXY_PORT" ]; then
     fi
   done
 fi
-if [ -n "$PROXY_PORT" ]; then
+if [ "$PROXY_PORT" = "direct" ]; then
+  # TUN 全局模式：显式清空代理变量，让 curl/git 全部走系统 TUN 直连
+  unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
+  echo "🌐 TUN 直连模式（Clash 全局接管，无需本地代理端口）"
+elif [ -n "$PROXY_PORT" ]; then
   export HTTP_PROXY="http://127.0.0.1:$PROXY_PORT"
   export HTTPS_PROXY="http://127.0.0.1:$PROXY_PORT"
   export http_proxy="$HTTP_PROXY"
