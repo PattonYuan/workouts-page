@@ -50111,6 +50111,66 @@ window.REALDATA = {
       "elevationM": 4,
       "avgHr": 115,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "ride",
+      "title": "砾石路骑行",
+      "distanceKm": 14.9,
+      "movingTimeSec": 1268,
+      "elevationM": 85.0,
+      "avgHr": 85,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "ride",
+      "title": "砾石路骑行",
+      "distanceKm": 5.36,
+      "movingTimeSec": 649,
+      "elevationM": 29.0,
+      "avgHr": 90,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "moto",
+      "title": "绍兴市 摩托骑行",
+      "distanceKm": 25.5,
+      "movingTimeSec": 2506,
+      "elevationM": 254,
+      "avgHr": 88,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "hike",
+      "title": "绍兴市 徒步",
+      "distanceKm": 3.02,
+      "movingTimeSec": 4515,
+      "elevationM": 290,
+      "avgHr": 140,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "moto",
+      "title": "绍兴市 摩托骑行",
+      "distanceKm": 23.86,
+      "movingTimeSec": 2892,
+      "elevationM": 76,
+      "avgHr": 95,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "ride",
+      "title": "砾石路骑行",
+      "distanceKm": 25.5,
+      "movingTimeSec": 2506,
+      "elevationM": 254.0,
+      "avgHr": 88,
+      "source": "keep"
     }
   ],
   "checkins": [
