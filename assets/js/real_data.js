@@ -50064,6 +50064,26 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "type": "ride",
+      "title": "砾石路骑行",
+      "distanceKm": 14.9,
+      "movingTimeSec": 1268,
+      "elevationM": 85.0,
+      "avgHr": 85,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "ride",
+      "title": "砾石路骑行",
+      "distanceKm": 5.36,
+      "movingTimeSec": 649,
+      "elevationM": 29.0,
+      "avgHr": 90,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-05",
       "type": "workout",
       "title": "羽毛球",
       "distanceKm": 0.0,
@@ -50113,23 +50133,13 @@ window.REALDATA = {
       "source": "coros"
     },
     {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "type": "ride",
       "title": "砾石路骑行",
-      "distanceKm": 14.9,
-      "movingTimeSec": 1268,
-      "elevationM": 85.0,
-      "avgHr": 85,
-      "source": "keep"
-    },
-    {
-      "date": "2026-12-05",
-      "type": "ride",
-      "title": "砾石路骑行",
-      "distanceKm": 5.36,
-      "movingTimeSec": 649,
-      "elevationM": 29.0,
-      "avgHr": 90,
+      "distanceKm": 25.5,
+      "movingTimeSec": 2506,
+      "elevationM": 254.0,
+      "avgHr": 88,
       "source": "keep"
     },
     {
@@ -50161,16 +50171,6 @@ window.REALDATA = {
       "elevationM": 76,
       "avgHr": 95,
       "source": "coros"
-    },
-    {
-      "date": "2026-12-06",
-      "type": "ride",
-      "title": "砾石路骑行",
-      "distanceKm": 25.5,
-      "movingTimeSec": 2506,
-      "elevationM": 254.0,
-      "avgHr": 88,
-      "source": "keep"
     }
   ],
   "checkins": [
