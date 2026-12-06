@@ -50061,6 +50061,56 @@ window.REALDATA = {
       "elevationM": 4,
       "avgHr": 97,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "workout",
+      "title": "羽毛球",
+      "distanceKm": 0.0,
+      "movingTimeSec": 7492,
+      "elevationM": 0,
+      "avgHr": 136,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "moto",
+      "title": "绍兴市 摩托骑行",
+      "distanceKm": 4.43,
+      "movingTimeSec": 630,
+      "elevationM": 22,
+      "avgHr": 96,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "moto",
+      "title": "绍兴市 摩托骑行",
+      "distanceKm": 5.36,
+      "movingTimeSec": 649,
+      "elevationM": 29,
+      "avgHr": 90,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "moto",
+      "title": "绍兴市 摩托骑行",
+      "distanceKm": 14.9,
+      "movingTimeSec": 1268,
+      "elevationM": 85,
+      "avgHr": 85,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 3.58,
+      "movingTimeSec": 2815,
+      "elevationM": 4,
+      "avgHr": 115,
+      "source": "coros"
     }
   ],
   "checkins": [
