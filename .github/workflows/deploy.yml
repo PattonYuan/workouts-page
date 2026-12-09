@@ -33,6 +33,13 @@ jobs:
           # 本仓库根目录即为站点根目录（含 index.html / assets / tools）
           path: .
 
+      # GitHub Actions artifact 上传到 API 可见之间存在最终一致性延迟。
+      # deploy-pages@v4 会在 upload 完成后立即查询 artifact，偶发返回 "Found 0 artifact(s)"
+      # → 部署失败、站点停留在旧版本（2026-12-06 两次、12-09 一次踩坑，间隔仅 0.38s）。
+      # 主动等待让索引追上，避免每次数据提交都要手动重跑部署。
+      - name: Wait for artifact indexing
+        run: sleep 15
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
