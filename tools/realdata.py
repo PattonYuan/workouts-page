@@ -118,6 +118,24 @@ def _sanitize_track(track):
     return track
 
 
+def _time_min(t):
+    """把活动记录的 time 字段（"HH:MM"）解析为当日分钟数；缺失/非法返回 None。
+
+    用于 _fuzzy_dup 的时间维度判重：同一天两次真实不同的运动（如早晚各一次健走）
+    开始时间必然相隔较远，不能仅凭距离/时长相近就判为同一条。
+    """
+    if not t:
+        return None
+    try:
+        s = str(t).strip()
+        if ":" in s:
+            h, m = s.split(":", 1)
+            return int(h) * 60 + int(m)
+        return int(float(s))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _fuzzy_dup(new, existing):
     """跨平台重复判定（用于 Coros→Keep 同步场景）。
 
@@ -127,6 +145,11 @@ def _fuzzy_dup(new, existing):
     if not new.get("date") or new.get("date") != existing.get("date"):
         return False
     if new.get("type") != existing.get("type"):
+        return False
+    # 时间维度（2026-12-10 踩坑）：同日同类型但开始时间相差较大 → 两次真实不同的运动，
+    # 不能判重。否则同一天早晚两次健走（距离/时长恰好接近）会被同源覆盖丢一条。
+    _tn, _te = _time_min(new.get("time")), _time_min(existing.get("time"))
+    if _tn is not None and _te is not None and abs(_tn - _te) > 30:
         return False
     nd, ed = new.get("distanceKm") or 0, existing.get("distanceKm") or 0
     nt, et = new.get("movingTimeSec") or 0, existing.get("movingTimeSec") or 0

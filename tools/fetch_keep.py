@@ -364,6 +364,7 @@ def parse_run_log(client, run_id, page_type):
 
         return {
             "date": date_str,
+            "time": dt.strftime("%H:%M"),
             "type": FETCH_TYPES.get(page_type, "workout"),
             "title": name,
             "distanceKm": dist,
@@ -524,6 +525,7 @@ def _build_ride(client, st):
         time.sleep(0.3)  # 详情接口轻量限速
     return {
         "date": date_str,
+        "time": dt.strftime("%H:%M"),
         "type": "ride",
         "title": name,
         "distanceKm": dist,
@@ -578,6 +580,7 @@ def _build_walk(client, st):
         time.sleep(0.3)  # 详情接口轻量限速
     return {
         "date": date_str,
+        "time": dt.strftime("%H:%M"),
         "type": "walk",
         "title": name,
         "distanceKm": dist,
@@ -678,6 +681,7 @@ def _training_from_summary(st):
     name = st.get("name") or "训练"
     act = {
         "date": date_str,
+        "time": dt.strftime("%H:%M"),
         "type": "workout",
         "title": name,
         "distanceKm": 0.0,

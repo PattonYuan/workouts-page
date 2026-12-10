@@ -269,6 +269,7 @@ def _build_activity(session, track, fname, coros_type=None, name=None):
 
     return {
         "date": date,
+        "time": local.strftime("%H:%M"),
         "type": stype,
         "title": title,
         "distanceKm": distance_km,
