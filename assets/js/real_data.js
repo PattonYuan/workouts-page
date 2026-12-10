@@ -30194,6 +30194,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-03",
+      "time": "13:14",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 2.47,
@@ -30204,6 +30205,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-03",
+      "time": "14:20",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 0.11,
@@ -30214,6 +30216,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-03",
+      "time": "14:56",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 6.16,
@@ -30224,6 +30227,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-03",
+      "time": "17:25",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 2.64,
@@ -30254,6 +30258,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-04",
+      "time": "18:33",
       "type": "walk",
       "title": "深圳市 健走",
       "distanceKm": 1.01,
@@ -30284,6 +30289,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-05",
+      "time": "20:20",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 1.14,
@@ -30324,6 +30330,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-06",
+      "time": "19:12",
       "type": "run",
       "title": "跑步能力测试",
       "distanceKm": 6.62,
@@ -30334,6 +30341,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-06",
+      "time": "20:01",
       "type": "run",
       "title": "E30min+R200m*4+e10",
       "distanceKm": 8.08,
@@ -30344,6 +30352,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-06",
+      "time": "21:35",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.02,
@@ -30424,6 +30433,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-09",
+      "time": "20:54",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 3.49,
@@ -30434,6 +30444,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-09",
+      "time": "22:00",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.67,
@@ -30444,6 +30455,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-10",
+      "time": "15:38",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 1.33,
@@ -30504,6 +30516,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-11",
+      "time": "07:20",
       "type": "run",
       "title": "E70+8ST",
       "distanceKm": 11.27,
@@ -30514,6 +30527,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-11",
+      "time": "20:49",
       "type": "workout",
       "title": "室内有氧",
       "distanceKm": 0.0,
@@ -30524,6 +30538,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-11",
+      "time": "21:14",
       "type": "workout",
       "title": "羽毛球",
       "distanceKm": 0.0,
@@ -30534,6 +30549,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-12",
+      "time": "20:37",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 8.04,
@@ -30564,6 +30580,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-14",
+      "time": "09:48",
       "type": "walk",
       "title": "深圳市 健走",
       "distanceKm": 1.04,
@@ -30574,6 +30591,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-14",
+      "time": "19:17",
       "type": "run",
       "title": "E30min+R200m*6+e10",
       "distanceKm": 10.35,
@@ -30654,6 +30672,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-15",
+      "time": "10:19",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 2.92,
@@ -30664,6 +30683,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-15",
+      "time": "10:39",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 2.85,
@@ -30674,6 +30694,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-15",
+      "time": "19:45",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 8.59,
@@ -30744,6 +30765,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-17",
+      "time": "18:31",
       "type": "run",
       "title": "E80+8ST",
       "distanceKm": 17.47,
@@ -30794,6 +30816,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-19",
+      "time": "20:08",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 12.06,
@@ -30834,6 +30857,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-20",
+      "time": "18:42",
       "type": "run",
       "title": "E20min+R200m*8+e10",
       "distanceKm": 8.8,
@@ -30924,6 +30948,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-22",
+      "time": "19:25",
       "type": "run",
       "title": "E40+6ST",
       "distanceKm": 10.22,
@@ -30964,6 +30989,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-24",
+      "time": "12:42",
       "type": "run",
       "title": "5公里测试",
       "distanceKm": 5.0,
@@ -30974,6 +31000,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-24",
+      "time": "16:44",
       "type": "workout",
       "title": "Gym Cardio",
       "distanceKm": 0.0,
@@ -31054,6 +31081,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-26",
+      "time": "19:18",
       "type": "run",
       "title": "E30+4ST",
       "distanceKm": 5.49,
@@ -31134,6 +31162,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-27",
+      "time": "19:12",
       "type": "run",
       "title": "E2K+T1.2K*4+e10",
       "distanceKm": 10.39,
@@ -31204,6 +31233,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-29",
+      "time": "22:59",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 6.78,
@@ -31214,6 +31244,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-30",
+      "time": "13:49",
       "type": "walk",
       "title": "深圳市 健走",
       "distanceKm": 0.85,
@@ -31264,6 +31295,7 @@ window.REALDATA = {
     },
     {
       "date": "2023-12-31",
+      "time": "19:50",
       "type": "run",
       "title": "E2K+M5K+T3K+E10",
       "distanceKm": 11.95,
@@ -31344,6 +31376,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-02",
+      "time": "20:24",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 8.09,
@@ -31444,6 +31477,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-03",
+      "time": "21:32",
       "type": "run",
       "title": "E2K+T1.6K*4+e10",
       "distanceKm": 11.98,
@@ -31574,6 +31608,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-05",
+      "time": "21:48",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 10.78,
@@ -31694,6 +31729,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-07",
+      "time": "19:34",
       "type": "run",
       "title": "E2K+E10k+M2k+T1K+e10",
       "distanceKm": 18.36,
@@ -31764,6 +31800,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-08",
+      "time": "18:19",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 13.28,
@@ -31824,6 +31861,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-09",
+      "time": "21:51",
       "type": "run",
       "title": "E45+4ST",
       "distanceKm": 9.24,
@@ -31894,6 +31932,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-10",
+      "time": "20:38",
       "type": "run",
       "title": "E2K+M3T5A1+e10",
       "distanceKm": 14.6,
@@ -31994,6 +32033,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-12",
+      "time": "20:03",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 11.07,
@@ -32024,6 +32064,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-13",
+      "time": "16:03",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 1.8,
@@ -32054,6 +32095,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-14",
+      "time": "22:04",
       "type": "run",
       "title": "E2K+M5K+T4K+A2+e10",
       "distanceKm": 16.29,
@@ -32194,6 +32236,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-16",
+      "time": "20:09",
       "type": "workout",
       "title": "上肢力量徒手训练",
       "distanceKm": 0.0,
@@ -32204,6 +32247,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-16",
+      "time": "20:27",
       "type": "workout",
       "title": "跑者日常核心组合",
       "distanceKm": 0.0,
@@ -32264,6 +32308,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-17",
+      "time": "20:50",
       "type": "run",
       "title": "E2K+T5+T2+e10",
       "distanceKm": 13.22,
@@ -32364,6 +32409,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-19",
+      "time": "21:31",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 8.24,
@@ -32404,6 +32450,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-21",
+      "time": "19:46",
       "type": "run",
       "title": "E2K+E7k+M2k+T1+e10",
       "distanceKm": 14.29,
@@ -32474,6 +32521,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-23",
+      "time": "17:55",
       "type": "run",
       "title": "E30+4ST",
       "distanceKm": 6.42,
@@ -32544,6 +32592,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-24",
+      "time": "20:00",
       "type": "run",
       "title": "E10M20T10",
       "distanceKm": 16.2,
@@ -32644,6 +32693,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-26",
+      "time": "21:10",
       "type": "run",
       "title": "E30+4ST",
       "distanceKm": 11.18,
@@ -32704,6 +32754,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-28",
+      "time": "18:54",
       "type": "run",
       "title": "10K测试日",
       "distanceKm": 10.0,
@@ -32794,6 +32845,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-30",
+      "time": "21:25",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 11.16,
@@ -32854,6 +32906,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-01-31",
+      "time": "20:55",
       "type": "run",
       "title": "E40min+R200m*4+e10",
       "distanceKm": 11.22,
@@ -32974,6 +33027,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-02",
+      "time": "20:42",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 11.19,
@@ -33034,6 +33088,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-09",
+      "time": "17:02",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 10.65,
@@ -33074,6 +33129,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-20",
+      "time": "21:42",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 8.01,
@@ -33104,6 +33160,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-22",
+      "time": "20:23",
       "type": "run",
       "title": "E2K+T1.6k*3+T1.2*3+e10",
       "distanceKm": 15.64,
@@ -33114,6 +33171,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-23",
+      "time": "20:51",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 13.74,
@@ -33174,6 +33232,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-25",
+      "time": "19:38",
       "type": "run",
       "title": "热身跑+E15kM2kT1k",
       "distanceKm": 21.35,
@@ -33254,6 +33313,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-27",
+      "time": "19:46",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 10.03,
@@ -33314,6 +33374,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-02-28",
+      "time": "21:23",
       "type": "run",
       "title": "E2K+T1.6k*5+e10",
       "distanceKm": 14.07,
@@ -33404,6 +33465,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-01",
+      "time": "21:11",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 10.27,
@@ -33474,6 +33536,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-03",
+      "time": "19:06",
       "type": "run",
       "title": "热身跑+E6kM2kT2k+(E1kT1.5k)*2",
       "distanceKm": 19.74,
@@ -33564,6 +33627,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-05",
+      "time": "19:39",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 11.05,
@@ -33624,6 +33688,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-06",
+      "time": "21:22",
       "type": "run",
       "title": "E2K+T2k*3+e10",
       "distanceKm": 11.62,
@@ -33674,6 +33739,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-09",
+      "time": "14:31",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 1.64,
@@ -33714,6 +33780,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-10",
+      "time": "21:24",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 10.61,
@@ -33764,6 +33831,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-11",
+      "time": "19:50",
       "type": "run",
       "title": "热身跑+E12kM2kT1k",
       "distanceKm": 23.22,
@@ -33844,6 +33912,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-12",
+      "time": "21:53",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 7.39,
@@ -34004,6 +34073,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-25",
+      "time": "20:32",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.59,
@@ -34084,6 +34154,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-26",
+      "time": "20:41",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 7.56,
@@ -34184,6 +34255,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-29",
+      "time": "21:13",
       "type": "run",
       "title": "E2K+T1.6k*2+T1.2*2+e10",
       "distanceKm": 12.84,
@@ -34224,6 +34296,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-03-30",
+      "time": "20:12",
       "type": "workout",
       "title": "E40+4ST",
       "distanceKm": 6.92,
@@ -34364,6 +34437,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-07",
+      "time": "21:20",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 2.38,
@@ -34494,6 +34568,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-12",
+      "time": "18:13",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 12.13,
@@ -34504,6 +34579,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-12",
+      "time": "19:22",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 12.43,
@@ -34604,6 +34680,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-17",
+      "time": "21:51",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.05,
@@ -34784,6 +34861,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-21",
+      "time": "17:54",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 0.44,
@@ -34834,6 +34912,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-22",
+      "time": "20:53",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.67,
@@ -34944,6 +35023,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-24",
+      "time": "20:56",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 10.03,
@@ -35024,6 +35104,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-27",
+      "time": "22:11",
       "type": "run",
       "title": "河南省 跑步",
       "distanceKm": 10.07,
@@ -35054,6 +35135,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-04-29",
+      "time": "18:50",
       "type": "run",
       "title": "河南省 跑步",
       "distanceKm": 15.02,
@@ -35074,6 +35156,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-01",
+      "time": "15:18",
       "type": "hike",
       "title": "广州市 徒步",
       "distanceKm": 5.1,
@@ -35084,6 +35167,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-01",
+      "time": "19:07",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.1,
@@ -35134,6 +35218,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-03",
+      "time": "21:33",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 13.45,
@@ -35274,6 +35359,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-08",
+      "time": "20:54",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 8.03,
@@ -35284,6 +35370,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-09",
+      "time": "22:23",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 11.52,
@@ -35324,6 +35411,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-10",
+      "time": "22:12",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.4,
@@ -35334,6 +35422,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-11",
+      "time": "18:14",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 5.18,
@@ -35344,6 +35433,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-11",
+      "time": "19:15",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 6.82,
@@ -35454,6 +35544,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-14",
+      "time": "21:33",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 11.19,
@@ -35514,6 +35605,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-15",
+      "time": "18:42",
       "type": "ride",
       "title": "训练",
       "distanceKm": 38.8,
@@ -35544,6 +35636,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-16",
+      "time": "21:16",
       "type": "run",
       "title": "法特莱克跑",
       "distanceKm": 11.55,
@@ -35604,6 +35697,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-17",
+      "time": "18:12",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 46.32,
@@ -35674,6 +35768,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-21",
+      "time": "21:26",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 8.01,
@@ -35724,6 +35819,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-23",
+      "time": "22:39",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.44,
@@ -35814,6 +35910,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-27",
+      "time": "22:11",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.42,
@@ -35824,6 +35921,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-28",
+      "time": "21:59",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 11.21,
@@ -35934,6 +36032,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-05-31",
+      "time": "16:22",
       "type": "run",
       "title": "LSD",
       "distanceKm": 19.67,
@@ -36024,6 +36123,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-04",
+      "time": "21:25",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 11.2,
@@ -36054,6 +36154,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-05",
+      "time": "07:57",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.87,
@@ -36194,6 +36295,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-12",
+      "time": "22:33",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.43,
@@ -36244,6 +36346,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-13",
+      "time": "22:37",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.48,
@@ -36334,6 +36437,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-15",
+      "time": "21:40",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 13.49,
@@ -36454,6 +36558,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-17",
+      "time": "22:47",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.37,
@@ -36694,6 +36799,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-23",
+      "time": "20:17",
       "type": "run",
       "title": "Run",
       "distanceKm": 6.26,
@@ -36744,6 +36850,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-24",
+      "time": "19:58",
       "type": "run",
       "title": "Run",
       "distanceKm": 7.02,
@@ -36804,6 +36911,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-26",
+      "time": "19:27",
       "type": "run",
       "title": "Run",
       "distanceKm": 6.61,
@@ -36864,6 +36972,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-06-28",
+      "time": "22:38",
       "type": "run",
       "title": "Run",
       "distanceKm": 5.19,
@@ -37054,6 +37163,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-08",
+      "time": "19:15",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.31,
@@ -37104,6 +37214,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-10",
+      "time": "20:02",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.57,
@@ -37134,6 +37245,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-11",
+      "time": "20:21",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.22,
@@ -37154,6 +37266,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-12",
+      "time": "21:37",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.17,
@@ -37164,6 +37277,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-13",
+      "time": "06:22",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 24.39,
@@ -37194,6 +37308,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-15",
+      "time": "20:15",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 10.71,
@@ -37204,6 +37319,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-16",
+      "time": "21:11",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 10.11,
@@ -37224,6 +37340,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-17",
+      "time": "18:45",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 10.47,
@@ -37244,6 +37361,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-19",
+      "time": "20:56",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 12.42,
@@ -37284,6 +37402,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-21",
+      "time": "20:45",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.2,
@@ -37314,6 +37433,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-22",
+      "time": "20:13",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 5.14,
@@ -37364,6 +37484,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-24",
+      "time": "19:57",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.36,
@@ -37434,6 +37555,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-07-29",
+      "time": "19:54",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.42,
@@ -37454,6 +37576,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-01",
+      "time": "21:55",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 8.18,
@@ -37474,6 +37597,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-02",
+      "time": "20:44",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 8.31,
@@ -37484,6 +37608,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-05",
+      "time": "19:42",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 12.34,
@@ -37564,6 +37689,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-09",
+      "time": "20:57",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.43,
@@ -37634,6 +37760,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-19",
+      "time": "22:29",
       "type": "ride",
       "title": "深圳市 骑行",
       "distanceKm": 20.55,
@@ -37644,6 +37771,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-21",
+      "time": "20:33",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 8.01,
@@ -37654,6 +37782,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-22",
+      "time": "23:16",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.43,
@@ -37664,6 +37793,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-25",
+      "time": "07:54",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.08,
@@ -37684,6 +37814,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-08-28",
+      "time": "21:33",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.7,
@@ -37714,6 +37845,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-03",
+      "time": "19:39",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 11.26,
@@ -37724,6 +37856,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-04",
+      "time": "18:46",
       "type": "run",
       "title": "E45min+R200m*6+e10",
       "distanceKm": 11.11,
@@ -37764,6 +37897,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-07",
+      "time": "22:22",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 10.13,
@@ -37794,6 +37928,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-08",
+      "time": "21:59",
       "type": "run",
       "title": "E90+8ST",
       "distanceKm": 16.37,
@@ -37834,6 +37969,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-10",
+      "time": "20:44",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 8.98,
@@ -37854,6 +37990,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-11",
+      "time": "22:02",
       "type": "run",
       "title": "E30min+R200m*8+e10",
       "distanceKm": 9.61,
@@ -37874,6 +38011,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-13",
+      "time": "18:51",
       "type": "run",
       "title": "E40+6ST",
       "distanceKm": 7.99,
@@ -37884,6 +38022,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-16",
+      "time": "20:47",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.13,
@@ -37894,6 +38033,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-17",
+      "time": "20:45",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 8.15,
@@ -37934,6 +38074,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-19",
+      "time": "20:49",
       "type": "run",
       "title": "E2K+T1.6k*3+T1.2*3+e10",
       "distanceKm": 14.18,
@@ -37944,6 +38085,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-21",
+      "time": "19:00",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 12.24,
@@ -37984,6 +38126,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-24",
+      "time": "20:39",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 9.49,
@@ -37994,6 +38137,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-25",
+      "time": "22:19",
       "type": "run",
       "title": "E2K+T1.6k*5+e10",
       "distanceKm": 6.88,
@@ -38014,6 +38158,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-26",
+      "time": "06:59",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.66,
@@ -38024,6 +38169,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-27",
+      "time": "20:07",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 12.01,
@@ -38084,6 +38230,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-09-29",
+      "time": "19:11",
       "type": "run",
       "title": "热身跑+E6kM2kT2k+(E1kT1.5k)*2",
       "distanceKm": 21.33,
@@ -38124,6 +38271,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-01",
+      "time": "22:07",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 10.74,
@@ -38134,6 +38282,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-02",
+      "time": "20:16",
       "type": "run",
       "title": "E2K+T2k*3+e10",
       "distanceKm": 12.31,
@@ -38214,6 +38363,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-09",
+      "time": "19:36",
       "type": "run",
       "title": "E2K+T5kT3kA2kA1k+e10",
       "distanceKm": 17.16,
@@ -38264,6 +38414,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-11",
+      "time": "19:26",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 11.36,
@@ -38324,6 +38475,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-13",
+      "time": "20:30",
       "type": "run",
       "title": "热身跑+E6kM5kT4k",
       "distanceKm": 18.02,
@@ -38404,6 +38556,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-15",
+      "time": "22:05",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 10.1,
@@ -38474,6 +38627,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-20",
+      "time": "08:00",
       "type": "run",
       "title": "长沙市 跑步",
       "distanceKm": 21.43,
@@ -38624,6 +38778,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-10-27",
+      "time": "13:04",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 7.33,
@@ -38744,6 +38899,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-11-06",
+      "time": "21:23",
       "type": "run",
       "title": "新乡市 跑步",
       "distanceKm": 6.18,
@@ -38834,6 +38990,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-11-12",
+      "time": "20:42",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.78,
@@ -38964,6 +39121,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-11-21",
+      "time": "20:31",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.05,
@@ -39084,6 +39242,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-11-28",
+      "time": "20:35",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.02,
@@ -39124,6 +39283,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-11-29",
+      "time": "22:22",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 10.09,
@@ -39144,6 +39304,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-11-30",
+      "time": "16:58",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 7.42,
@@ -39184,6 +39345,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-01",
+      "time": "20:21",
       "type": "run",
       "title": "E80+4ST",
       "distanceKm": 14.48,
@@ -39234,6 +39396,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-02",
+      "time": "20:18",
       "type": "ride",
       "title": "深圳市 公路骑行",
       "distanceKm": 10.23,
@@ -39294,6 +39457,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-03",
+      "time": "19:43",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 11.16,
@@ -39354,6 +39518,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-04",
+      "time": "19:40",
       "type": "run",
       "title": "E50min+R600*6+e10",
       "distanceKm": 17.56,
@@ -39414,6 +39579,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-06",
+      "time": "19:25",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 11.44,
@@ -39434,6 +39600,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-07",
+      "time": "15:28",
       "type": "hike",
       "title": "广州市 徒步",
       "distanceKm": 5.83,
@@ -39464,6 +39631,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-09",
+      "time": "17:54",
       "type": "run",
       "title": "E90+4ST",
       "distanceKm": 17.4,
@@ -39544,6 +39712,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-11",
+      "time": "20:21",
       "type": "run",
       "title": "E60min+R400*8+e10",
       "distanceKm": 10.85,
@@ -39674,6 +39843,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-17",
+      "time": "16:23",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 6.32,
@@ -39704,6 +39874,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-18",
+      "time": "19:59",
       "type": "run",
       "title": "E40min+R400*4+e10",
       "distanceKm": 9.12,
@@ -39844,6 +40015,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-27",
+      "time": "20:14",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 6.78,
@@ -39904,6 +40076,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-29",
+      "time": "19:11",
       "type": "run",
       "title": "E10kM5kT3k",
       "distanceKm": 19.51,
@@ -39964,6 +40137,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-31",
+      "time": "12:58",
       "type": "walk",
       "title": "深圳市 健走",
       "distanceKm": 9.02,
@@ -39974,6 +40148,7 @@ window.REALDATA = {
     },
     {
       "date": "2024-12-31",
+      "time": "17:08",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 11.33,
@@ -39994,6 +40169,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-03",
+      "time": "18:32",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 10.29,
@@ -40024,6 +40200,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-05",
+      "time": "19:16",
       "type": "run",
       "title": "E18kM5kT2k",
       "distanceKm": 25.0,
@@ -40064,6 +40241,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-07",
+      "time": "19:44",
       "type": "run",
       "title": "E70+4ST",
       "distanceKm": 11.45,
@@ -40124,6 +40302,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-08",
+      "time": "20:12",
       "type": "run",
       "title": "T强度倒金字塔跑",
       "distanceKm": 18.05,
@@ -40144,6 +40323,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-10",
+      "time": "17:42",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 10.15,
@@ -40184,6 +40364,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-12",
+      "time": "19:38",
       "type": "run",
       "title": "E18kM5kT5k",
       "distanceKm": 29.07,
@@ -40214,6 +40395,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-14",
+      "time": "19:54",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 10.29,
@@ -40244,6 +40426,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-01-15",
+      "time": "17:05",
       "type": "run",
       "title": "E2K+T2*2+A1.2*2+e10",
       "distanceKm": 14.12,
@@ -40444,6 +40627,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-02-01",
+      "time": "17:52",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.78,
@@ -40624,6 +40808,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-02-13",
+      "time": "19:45",
       "type": "ride",
       "title": "广州市 公路骑行",
       "distanceKm": 3.37,
@@ -40684,6 +40869,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-02-15",
+      "time": "07:59",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.1,
@@ -40764,6 +40950,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-02-19",
+      "time": "20:56",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.99,
@@ -40804,6 +40991,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-02-25",
+      "time": "07:33",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 3.21,
@@ -40864,6 +41052,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-01",
+      "time": "07:17",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 10.15,
@@ -41024,6 +41213,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-08",
+      "time": "20:28",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 7.05,
@@ -41074,6 +41264,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-09",
+      "time": "13:06",
       "type": "hike",
       "title": "深圳市 徒步",
       "distanceKm": 17.33,
@@ -41344,6 +41535,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-21",
+      "time": "10:27",
       "type": "ride",
       "title": "广州市 公路骑行",
       "distanceKm": 30.49,
@@ -41394,6 +41586,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-24",
+      "time": "19:17",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 6.79,
@@ -41434,6 +41627,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-25",
+      "time": "20:32",
       "type": "run",
       "title": "7k轻松跑",
       "distanceKm": 8.54,
@@ -41444,6 +41638,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-25",
+      "time": "23:20",
       "type": "workout",
       "title": "下肢力量",
       "distanceKm": 0.0,
@@ -41484,6 +41679,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-26",
+      "time": "19:42",
       "type": "ride",
       "title": "深圳市 公路骑行",
       "distanceKm": 11.61,
@@ -41514,6 +41710,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-27",
+      "time": "20:06",
       "type": "run",
       "title": "8k轻松跑+6ST",
       "distanceKm": 11.0,
@@ -41544,6 +41741,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-29",
+      "time": "19:38",
       "type": "run",
       "title": "8k轻松跑",
       "distanceKm": 11.05,
@@ -41554,6 +41752,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-29",
+      "time": "22:22",
       "type": "workout",
       "title": "核心力量",
       "distanceKm": 0.0,
@@ -41584,6 +41783,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-03-30",
+      "time": "19:54",
       "type": "run",
       "title": "13k轻松跑",
       "distanceKm": 15.06,
@@ -41674,6 +41874,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-01",
+      "time": "19:52",
       "type": "run",
       "title": "7k轻松跑",
       "distanceKm": 8.55,
@@ -41714,6 +41915,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-03",
+      "time": "21:19",
       "type": "run",
       "title": "8k轻松跑+6ST",
       "distanceKm": 11.04,
@@ -41724,6 +41926,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-04",
+      "time": "17:38",
       "type": "hike",
       "title": "清远市 徒步",
       "distanceKm": 2.76,
@@ -41734,6 +41937,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-05",
+      "time": "22:20",
       "type": "run",
       "title": "8k轻松跑",
       "distanceKm": 10.19,
@@ -41764,6 +41968,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-07",
+      "time": "19:52",
       "type": "run",
       "title": "13k轻松跑",
       "distanceKm": 15.24,
@@ -41824,6 +42029,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-08",
+      "time": "19:14",
       "type": "run",
       "title": "7k轻松跑",
       "distanceKm": 8.62,
@@ -41854,6 +42060,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-09",
+      "time": "21:31",
       "type": "run",
       "title": "10k轻松跑+6ST",
       "distanceKm": 13.27,
@@ -41914,6 +42121,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-10",
+      "time": "19:39",
       "type": "run",
       "title": "5k轻松跑",
       "distanceKm": 6.83,
@@ -41974,6 +42182,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-12",
+      "time": "18:49",
       "type": "run",
       "title": "6k轻松跑+6ST",
       "distanceKm": 9.28,
@@ -42004,6 +42213,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-13",
+      "time": "19:09",
       "type": "run",
       "title": "17k长距离跑",
       "distanceKm": 22.38,
@@ -42054,6 +42264,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-15",
+      "time": "19:11",
       "type": "run",
       "title": "8k轻松跑",
       "distanceKm": 10.14,
@@ -42084,6 +42295,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-16",
+      "time": "19:17",
       "type": "run",
       "title": "12k轻松跑+6ST",
       "distanceKm": 15.37,
@@ -42124,6 +42336,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-17",
+      "time": "19:53",
       "type": "run",
       "title": "5k轻松跑",
       "distanceKm": 6.72,
@@ -42144,6 +42357,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-19",
+      "time": "20:07",
       "type": "run",
       "title": "6k轻松跑+6ST",
       "distanceKm": 9.02,
@@ -42184,6 +42398,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-22",
+      "time": "21:04",
       "type": "run",
       "title": "5k轻松跑",
       "distanceKm": 5.48,
@@ -42274,6 +42489,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-25",
+      "time": "20:17",
       "type": "run",
       "title": "5k轻松跑+6ST",
       "distanceKm": 8.32,
@@ -42294,6 +42510,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-26",
+      "time": "19:28",
       "type": "run",
       "title": "7k轻松跑+6ST",
       "distanceKm": 11.1,
@@ -42324,6 +42541,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-04-27",
+      "time": "21:43",
       "type": "run",
       "title": "13k轻松跑",
       "distanceKm": 14.71,
@@ -42564,6 +42782,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-05-12",
+      "time": "19:32",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.12,
@@ -42764,6 +42983,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-05-25",
+      "time": "08:18",
       "type": "ride",
       "title": "深圳市 公路骑行",
       "distanceKm": 9.85,
@@ -43354,6 +43574,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-07-26",
+      "time": "06:42",
       "type": "run",
       "title": "深圳市 跑步",
       "distanceKm": 5.02,
@@ -43514,6 +43735,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-15",
+      "time": "19:32",
       "type": "run",
       "title": "深圳市 Run",
       "distanceKm": 6.06,
@@ -43544,6 +43766,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-16",
+      "time": "20:27",
       "type": "run",
       "title": "深圳市 Run",
       "distanceKm": 5.2,
@@ -43584,6 +43807,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-23",
+      "time": "19:14",
       "type": "run",
       "title": "香港特别行政区 Run",
       "distanceKm": 2.69,
@@ -43604,6 +43828,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-25",
+      "time": "19:13",
       "type": "workout",
       "title": "Strength",
       "distanceKm": 0.0,
@@ -43634,6 +43859,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-26",
+      "time": "20:03",
       "type": "workout",
       "title": "Indoor Rower",
       "distanceKm": 0.0,
@@ -43644,6 +43870,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-26",
+      "time": "20:35",
       "type": "workout",
       "title": "Strength",
       "distanceKm": 0.0,
@@ -43654,6 +43881,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-27",
+      "time": "18:39",
       "type": "workout",
       "title": "Gym Cardio",
       "distanceKm": 1.71,
@@ -43664,6 +43892,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-08-30",
+      "time": "12:00",
       "type": "workout",
       "title": "广州市 GPS Cardio",
       "distanceKm": 1.45,
@@ -43844,6 +44073,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-09-16",
+      "time": "06:40",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.49,
@@ -43854,6 +44084,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-09-17",
+      "time": "06:11",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 5.26,
@@ -43894,6 +44125,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-09-20",
+      "time": "07:12",
       "type": "run",
       "title": "广州市 跑步",
       "distanceKm": 6.09,
@@ -44254,6 +44486,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-10",
+      "time": "06:04",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 5.52,
@@ -44344,6 +44577,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-13",
+      "time": "19:05",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 10.0,
@@ -44384,6 +44618,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-16",
+      "time": "19:30",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 6.01,
@@ -44404,6 +44639,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-17",
+      "time": "20:47",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 6.79,
@@ -44474,6 +44710,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-23",
+      "time": "19:42",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 10.04,
@@ -44624,6 +44861,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-30",
+      "time": "18:41",
       "type": "run",
       "title": "跑步机",
       "distanceKm": 5.26,
@@ -44654,6 +44892,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-10-31",
+      "time": "19:32",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 6.75,
@@ -44664,6 +44903,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-01",
+      "time": "10:10",
       "type": "hike",
       "title": "绍兴市 徒步",
       "distanceKm": 11.9,
@@ -44674,6 +44914,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-01",
+      "time": "19:08",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 1.64,
@@ -44714,6 +44955,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-03",
+      "time": "20:41",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 11.31,
@@ -44744,6 +44986,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-05",
+      "time": "21:01",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 6.77,
@@ -44844,6 +45087,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-13",
+      "time": "20:23",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 6.75,
@@ -44894,6 +45138,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-17",
+      "time": "20:57",
       "type": "run",
       "title": "跑步机",
       "distanceKm": 5.63,
@@ -44934,6 +45179,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-18",
+      "time": "19:46",
       "type": "run",
       "title": "跑步机",
       "distanceKm": 11.13,
@@ -45054,6 +45300,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-27",
+      "time": "20:18",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 10.15,
@@ -45094,6 +45341,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-11-29",
+      "time": "11:01",
       "type": "hike",
       "title": "绍兴市 呼狗崖徒步",
       "distanceKm": 8.14,
@@ -45164,6 +45412,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-02",
+      "time": "20:26",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 12.14,
@@ -45284,6 +45533,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-07",
+      "time": "15:47",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 21.33,
@@ -45414,6 +45664,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-14",
+      "time": "20:40",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 7.14,
@@ -45504,6 +45755,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-19",
+      "time": "18:56",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 12.28,
@@ -45524,6 +45776,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-20",
+      "time": "16:00",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 12.2,
@@ -45564,6 +45817,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-21",
+      "time": "14:50",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 24.32,
@@ -45574,6 +45828,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-21",
+      "time": "19:49",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 10.29,
@@ -45594,6 +45849,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-22",
+      "time": "19:35",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 8.77,
@@ -45674,6 +45930,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-28",
+      "time": "18:07",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 8.01,
@@ -45684,6 +45941,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-29",
+      "time": "19:42",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 19.71,
@@ -45704,6 +45962,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-30",
+      "time": "20:06",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 16.35,
@@ -45734,6 +45993,7 @@ window.REALDATA = {
     },
     {
       "date": "2025-12-31",
+      "time": "18:21",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 13.01,
@@ -47064,6 +47324,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-03-28",
+      "time": "12:38",
       "type": "hike",
       "title": "杭州市 徒步",
       "distanceKm": 9.45,
@@ -47084,6 +47345,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-03-29",
+      "time": "14:07",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 64.81,
@@ -47144,6 +47406,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-04-04",
+      "time": "17:19",
       "type": "hike",
       "title": "广州市 徒步",
       "distanceKm": 4.72,
@@ -47154,6 +47417,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-04-05",
+      "time": "21:26",
       "type": "walk",
       "title": "广州市 Walk",
       "distanceKm": 2.59,
@@ -47194,6 +47458,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-04-14",
+      "time": "20:19",
       "type": "run",
       "title": "绍兴市 Run",
       "distanceKm": 5.13,
@@ -47264,6 +47529,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-04-18",
+      "time": "10:55",
       "type": "hike",
       "title": "杭州市 Hike",
       "distanceKm": 15.67,
@@ -47404,6 +47670,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-08",
+      "time": "19:53",
       "type": "run",
       "title": "绍兴市 Run",
       "distanceKm": 6.34,
@@ -47424,6 +47691,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-10",
+      "time": "13:44",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 7.95,
@@ -47434,6 +47702,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-10",
+      "time": "14:04",
       "type": "hike",
       "title": "绍兴市 徒步",
       "distanceKm": 14.9,
@@ -47444,6 +47713,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-10",
+      "time": "18:16",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 39.06,
@@ -47514,6 +47784,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-17",
+      "time": "13:32",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 18.92,
@@ -47524,6 +47795,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-17",
+      "time": "14:31",
       "type": "hike",
       "title": "绍兴市 徒步",
       "distanceKm": 3.94,
@@ -47534,6 +47806,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-17",
+      "time": "17:31",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 20.43,
@@ -47554,6 +47827,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-18",
+      "time": "18:50",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 6.41,
@@ -47624,6 +47898,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-23",
+      "time": "11:12",
       "type": "hike",
       "title": "绍兴市 徒步",
       "distanceKm": 11.5,
@@ -47684,6 +47959,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-26",
+      "time": "19:39",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 6.44,
@@ -47714,6 +47990,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-27",
+      "time": "20:15",
       "type": "run",
       "title": "E30min+R200m*4+e10",
       "distanceKm": 7.44,
@@ -47744,6 +48021,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-29",
+      "time": "19:11",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 10.02,
@@ -47754,6 +48032,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-30",
+      "time": "15:26",
       "type": "workout",
       "title": "羽毛球",
       "distanceKm": 0.0,
@@ -47764,6 +48043,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-05-31",
+      "time": "16:42",
       "type": "run",
       "title": "E70+8ST",
       "distanceKm": 11.78,
@@ -47784,6 +48064,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-02",
+      "time": "19:50",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 7.81,
@@ -47794,6 +48075,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-03",
+      "time": "19:10",
       "type": "run",
       "title": "E30min+R200m*6+e10",
       "distanceKm": 8.1,
@@ -47814,6 +48096,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-05",
+      "time": "20:07",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 8.86,
@@ -47824,6 +48107,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-07",
+      "time": "20:03",
       "type": "run",
       "title": "E80+8ST",
       "distanceKm": 5.0,
@@ -47844,6 +48128,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-09",
+      "time": "20:09",
       "type": "run",
       "title": "E60+4ST",
       "distanceKm": 9.46,
@@ -47854,6 +48139,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-10",
+      "time": "20:16",
       "type": "run",
       "title": "E20min+R200m*8+e10",
       "distanceKm": 8.28,
@@ -47884,6 +48170,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-12",
+      "time": "21:48",
       "type": "run",
       "title": "E40+6ST",
       "distanceKm": 8.15,
@@ -47914,6 +48201,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-14",
+      "time": "19:06",
       "type": "run",
       "title": "5km测试",
       "distanceKm": 5.06,
@@ -47944,6 +48232,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-16",
+      "time": "19:57",
       "type": "run",
       "title": "E2K+T1.6K*4+e10",
       "distanceKm": 11.65,
@@ -48014,6 +48303,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-25",
+      "time": "20:21",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 5.06,
@@ -48024,6 +48314,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-26",
+      "time": "22:42",
       "type": "run",
       "title": "E60+6ST",
       "distanceKm": 10.4,
@@ -48044,6 +48335,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-28",
+      "time": "20:11",
       "type": "run",
       "title": "E2K+E10k+M3k+T1K+E10",
       "distanceKm": 8.2,
@@ -48054,6 +48346,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-06-29",
+      "time": "20:35",
       "type": "run",
       "title": "E45+4ST",
       "distanceKm": 7.74,
@@ -48074,6 +48367,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-07-06",
+      "time": "21:35",
       "type": "moto",
       "title": "杭州市 摩托骑行",
       "distanceKm": 20.35,
@@ -48184,6 +48478,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-07-19",
+      "time": "20:01",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 5.1,
@@ -48384,6 +48679,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-18",
+      "time": "18:18",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 17.27,
@@ -48394,6 +48690,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-18",
+      "time": "20:31",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 0.87,
@@ -48404,6 +48701,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-18",
+      "time": "20:49",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 13.07,
@@ -48414,6 +48712,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-21",
+      "time": "21:18",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 4.03,
@@ -48424,6 +48723,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-22",
+      "time": "14:13",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 34.53,
@@ -48434,6 +48734,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-22",
+      "time": "16:13",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 6.86,
@@ -48444,6 +48745,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-22",
+      "time": "18:47",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 38.0,
@@ -48514,6 +48816,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-24",
+      "time": "23:10",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.51,
@@ -48654,6 +48957,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-29",
+      "time": "17:07",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 6.57,
@@ -48664,6 +48968,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-29",
+      "time": "19:28",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 3.72,
@@ -48674,6 +48979,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-30",
+      "time": "22:18",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.49,
@@ -48724,6 +49030,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-31",
+      "time": "22:38",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 3.12,
@@ -48734,6 +49041,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-08-31",
+      "time": "22:58",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 0.63,
@@ -48794,6 +49102,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-01",
+      "time": "22:56",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 5.42,
@@ -49044,6 +49353,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-06",
+      "time": "21:13",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 5.06,
@@ -49094,6 +49404,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-07",
+      "time": "22:50",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 7.12,
@@ -49144,6 +49455,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-08",
+      "time": "20:10",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 6.76,
@@ -49194,6 +49506,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-09",
+      "time": "21:28",
       "type": "run",
       "title": "E30min+R200m*4+e10",
       "distanceKm": 7.42,
@@ -49284,6 +49597,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-13",
+      "time": "20:29",
       "type": "run",
       "title": "E80+8ST",
       "distanceKm": 5.0,
@@ -49344,6 +49658,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-15",
+      "time": "19:51",
       "type": "run",
       "title": "E50+4ST",
       "distanceKm": 7.67,
@@ -49374,6 +49689,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-16",
+      "time": "19:09",
       "type": "run",
       "title": "E45min+R200m*6+e10",
       "distanceKm": 11.02,
@@ -49384,6 +49700,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-16",
+      "time": "20:47",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 9.03,
@@ -49434,6 +49751,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-17",
+      "time": "20:04",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 21.29,
@@ -49444,6 +49762,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-18",
+      "time": "20:08",
       "type": "run",
       "title": "E50+6ST",
       "distanceKm": 8.02,
@@ -49464,6 +49783,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-20",
+      "time": "19:32",
       "type": "run",
       "title": "E90+8ST",
       "distanceKm": 1.23,
@@ -49504,6 +49824,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-23",
+      "time": "19:47",
       "type": "run",
       "title": "E30min+R200m*8+e10",
       "distanceKm": 7.05,
@@ -49554,6 +49875,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-09-26",
+      "time": "20:23",
       "type": "run",
       "title": "E40+6ST",
       "distanceKm": 6.68,
@@ -49614,6 +49936,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-01",
+      "time": "10:58",
       "type": "run",
       "title": "南昌市 跑步",
       "distanceKm": 10.01,
@@ -49684,6 +50007,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-11",
+      "time": "07:01",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 10.07,
@@ -49724,6 +50048,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-17",
+      "time": "17:14",
       "type": "hike",
       "title": "广州市 徒步",
       "distanceKm": 1.98,
@@ -49734,6 +50059,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-21",
+      "time": "18:58",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.46,
@@ -49744,6 +50070,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-22",
+      "time": "22:06",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.49,
@@ -49754,6 +50081,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-25",
+      "time": "20:35",
       "type": "ride",
       "title": "绍兴市 公路骑行",
       "distanceKm": 10.07,
@@ -49764,6 +50092,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-27",
+      "time": "12:00",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 1.26,
@@ -49774,6 +50103,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-27",
+      "time": "19:59",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 5.01,
@@ -49784,6 +50114,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-28",
+      "time": "22:37",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 1.24,
@@ -49794,6 +50125,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-29",
+      "time": "19:12",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.44,
@@ -49804,6 +50136,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-10-30",
+      "time": "21:38",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.5,
@@ -49834,6 +50167,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-02",
+      "time": "21:35",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.46,
@@ -49854,6 +50188,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-05",
+      "time": "22:40",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.5,
@@ -49874,6 +50209,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-10",
+      "time": "11:50",
       "type": "walk",
       "title": "户外行走",
       "distanceKm": 1.87,
@@ -49884,6 +50220,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-11",
+      "time": "23:23",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 1.25,
@@ -49894,6 +50231,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-12",
+      "time": "19:28",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 7.4,
@@ -49904,6 +50242,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-13",
+      "time": "12:10",
       "type": "walk",
       "title": "户外行走",
       "distanceKm": 0.66,
@@ -49914,6 +50253,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-14",
+      "time": "15:34",
       "type": "workout",
       "title": "羽毛球",
       "distanceKm": 0.0,
@@ -49924,6 +50264,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-15",
+      "time": "19:27",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 5.14,
@@ -49934,6 +50275,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-17",
+      "time": "19:45",
       "type": "run",
       "title": "E40+4ST",
       "distanceKm": 6.44,
@@ -49944,6 +50286,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-18",
+      "time": "22:16",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 0.95,
@@ -49954,6 +50297,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-20",
+      "time": "19:03",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.43,
@@ -49964,6 +50308,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-21",
+      "time": "21:03",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 1.28,
@@ -49974,6 +50319,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-22",
+      "time": "17:02",
       "type": "walk",
       "title": "户外行走",
       "distanceKm": 0.97,
@@ -49984,6 +50330,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-11-29",
+      "time": "07:55",
       "type": "run",
       "title": "绍兴市 跑步",
       "distanceKm": 21.35,
@@ -49994,6 +50341,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-01",
+      "time": "19:47",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 3.65,
@@ -50004,6 +50352,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-02",
+      "time": "14:13",
       "type": "workout",
       "title": "爬楼",
       "distanceKm": 0.0,
@@ -50014,6 +50363,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-02",
+      "time": "21:44",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.5,
@@ -50024,6 +50374,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-03",
+      "time": "12:12",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.5,
@@ -50034,6 +50385,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-03",
+      "time": "16:46",
       "type": "workout",
       "title": "爬楼",
       "distanceKm": 0.0,
@@ -50044,6 +50396,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-03",
+      "time": "20:33",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.5,
@@ -50054,6 +50407,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-04",
+      "time": "20:51",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 2.5,
@@ -50064,6 +50418,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "22:21",
       "type": "ride",
       "title": "砾石路骑行",
       "distanceKm": 14.9,
@@ -50074,6 +50429,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "19:41",
       "type": "ride",
       "title": "砾石路骑行",
       "distanceKm": 5.36,
@@ -50084,6 +50440,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "14:05",
       "type": "workout",
       "title": "羽毛球",
       "distanceKm": 0.0,
@@ -50094,6 +50451,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "18:56",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 4.43,
@@ -50104,6 +50462,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "19:41",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 5.36,
@@ -50114,6 +50473,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "22:21",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 14.9,
@@ -50124,6 +50484,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-05",
+      "time": "22:52",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 3.58,
@@ -50134,6 +50495,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-06",
+      "time": "15:28",
       "type": "ride",
       "title": "砾石路骑行",
       "distanceKm": 25.5,
@@ -50144,6 +50506,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-06",
+      "time": "15:28",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 25.5,
@@ -50154,6 +50517,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-06",
+      "time": "16:21",
       "type": "hike",
       "title": "绍兴市 徒步",
       "distanceKm": 3.02,
@@ -50164,6 +50528,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-06",
+      "time": "18:01",
       "type": "moto",
       "title": "绍兴市 摩托骑行",
       "distanceKm": 23.86,
@@ -50174,6 +50539,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-07",
+      "time": "22:54",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 1.25,
@@ -50184,6 +50550,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-08",
+      "time": "21:51",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 0.99,
@@ -50194,6 +50561,18 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-09",
+      "time": "08:32",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 1.01,
+      "movingTimeSec": 733,
+      "elevationM": 21,
+      "avgHr": 107,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "22:42",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 0.92,
@@ -50204,6 +50583,7 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-10",
+      "time": "08:22",
       "type": "walk",
       "title": "绍兴市 健走",
       "distanceKm": 0.96,
