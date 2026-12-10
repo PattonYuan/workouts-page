@@ -252,4 +252,15 @@ else
   echo "    ✅ 本地与远端一致，无需补推"
 fi
 
+# 6. 健康自检（2026-12-10 新增）：8 项检查，存在 FAIL 时 macOS 系统通知。
+#    把「静默失败数天后才发现」变成「当天知道」。看门狗（21:00）独立兜底。
+echo "==> [5/5] 同步健康自检 ..."
+if [ -x "$PROJ/tools/health_check.sh" ]; then
+  bash "$PROJ/tools/health_check.sh" >> "$PROJ/logs/auto_sync.log" 2>&1 \
+    && echo "    健康检查通过" \
+    || echo "    ⚠️ 健康检查发现 FAIL（已发系统通知，详见 logs/health_check.log）"
+else
+  echo "    ℹ️ 未找到 health_check.sh，跳过自检"
+fi
+
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] 自动同步结束"
