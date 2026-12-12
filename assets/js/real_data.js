@@ -50591,6 +50591,28 @@ window.REALDATA = {
       "elevationM": 2,
       "avgHr": 98,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:49",
+      "type": "workout",
+      "title": "平板支撑",
+      "distanceKm": 0.0,
+      "movingTimeSec": 92,
+      "elevationM": 0.0,
+      "avgHr": 0,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:43",
+      "type": "workout",
+      "title": "卷腹",
+      "distanceKm": 0.0,
+      "movingTimeSec": 297,
+      "elevationM": 0.0,
+      "avgHr": 0,
+      "source": "keep"
     }
   ],
   "checkins": [
@@ -54367,6 +54389,18 @@ window.REALDATA = {
       "date": "2026-10-31",
       "reps": 30,
       "sec": 104
+    },
+    {
+      "item": "plank",
+      "date": "2026-12-11",
+      "reps": null,
+      "sec": 92
+    },
+    {
+      "item": "situp",
+      "date": "2026-12-11",
+      "reps": 85,
+      "sec": 297
     }
   ]
 };
