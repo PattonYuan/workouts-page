@@ -50657,6 +50657,50 @@ window.REALDATA = {
       "elevationM": 0,
       "avgHr": 108,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "23:55",
+      "type": "workout",
+      "title": "绍兴市 户外有氧",
+      "distanceKm": 0.27,
+      "movingTimeSec": 212,
+      "elevationM": 0,
+      "avgHr": 100,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "21:53",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.95,
+      "movingTimeSec": 763,
+      "elevationM": 5,
+      "avgHr": 100,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "08:37",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.93,
+      "movingTimeSec": 604,
+      "elevationM": 5,
+      "avgHr": 112,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "20:28",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.96,
+      "movingTimeSec": 863,
+      "elevationM": 8,
+      "avgHr": 109,
+      "source": "coros"
     }
   ],
   "checkins": [
