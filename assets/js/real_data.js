@@ -50712,6 +50712,28 @@ window.REALDATA = {
       "elevationM": 35.0,
       "avgHr": 0,
       "source": "keep"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "08:21",
+      "type": "walk",
+      "title": "户外行走",
+      "distanceKm": 0.86,
+      "movingTimeSec": 906,
+      "elevationM": 0.0,
+      "avgHr": 0,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "14:01",
+      "type": "workout",
+      "title": "羽毛球",
+      "distanceKm": 0.0,
+      "movingTimeSec": 8849,
+      "elevationM": 0,
+      "avgHr": 146,
+      "source": "coros"
     }
   ],
   "checkins": [
