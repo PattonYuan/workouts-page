@@ -7,18 +7,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # 拆成 build / deploy 两个 job：upload-pages-artifact 完成后，artifact 列表
+  # 存在最终一致性延迟，deploy-pages 立即查询偶发 "Found 0 artifact(s)"
+  # （actions/deploy-pages#451；2026-12-06 两次、12-09 一次踩坑，间隔仅 0.38s）。
+  # job 之间的天然间隔规避竞态，比固定 sleep 更可靠。
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,15 +30,19 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # 本仓库根目录即为站点根目录（含 index.html / assets / tools）
+          # 保留默认 artifact 名 github-pages，deploy-pages 默认查找该名
           path: .
 
-      # GitHub Actions artifact 上传到 API 可见之间存在最终一致性延迟。
-      # deploy-pages@v4 会在 upload 完成后立即查询 artifact，偶发返回 "Found 0 artifact(s)"
-      # → 部署失败、站点停留在旧版本（2026-12-06 两次、12-09 一次踩坑，间隔仅 0.38s）。
-      # 主动等待让索引追上，避免每次数据提交都要手动重跑部署。
-      - name: Wait for artifact indexing
-        run: sleep 15
-
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

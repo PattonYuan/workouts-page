@@ -240,8 +240,13 @@
   let mapTile = null;
   let mapTrackGroup = null;
   const mapFilter = new Set(['run', 'walk', 'ride', 'hike', 'moto']);
-  let mapTrackRefs = [];        // [{ act, layer }]
+  let mapTrackRefs = [];        // [{ act, layer, color }]
   let currentTrackActs = [];    // 轨迹墙当前展示的 12 条，用于点击联动
+  // 城市巡游状态
+  let tourStops = [];           // [{ lat, lng, city, n, first, refs }]，按首次运动日期排序
+  let tourIdx = 0;
+  let tourPlaying = false;
+  let tourTimer = null;
 
   /* ----------------------------- 热力图 ----------------------------- */
   let currentYear = new Date().getFullYear();
@@ -1175,6 +1180,8 @@
 
   function drawTracksOnMap() {
     if (!map || !mapTrackGroup) return;
+    // 轨迹重建会让巡游持有的 layer 引用失效 → 先终止巡游
+    if (tourPlaying || tourStops.length) stopTour(true);
     mapTrackGroup.clearLayers();
     mapTrackRefs = [];
     const year = currentYear;
@@ -1197,7 +1204,7 @@
         </div>`
       );
       layer.addTo(mapTrackGroup);
-      mapTrackRefs.push({ act: a, layer });
+      mapTrackRefs.push({ act: a, layer, color });
       const b = layer.getBounds();
       bounds = bounds ? bounds.extend(b) : b;
     });
@@ -1250,6 +1257,119 @@
         if (b.isValid()) map.fitBounds(b, { padding: [24, 24], maxZoom: 15 });
       }
     });
+  }
+
+  /* ----------------------------- 城市巡游 ----------------------------- */
+  // 复用足迹地图的城市识别（fpCityFor），但巡游基于当前地图可见的轨迹，
+  // 因此自动跟随年份/类型筛选；按该城市首次运动日期排序，形成一条足迹时间线。
+  function buildTourStops() {
+    const grid = new Map();
+    mapTrackRefs.forEach((ref) => {
+      const a = ref.act;
+      if (!a.track || a.track.length < 2) return;
+      const la = a.track[0][0], lo = a.track[0][1];
+      const city = fpCityFor(la, lo);
+      const key = city ? city.zh : `${la.toFixed(1)},${lo.toFixed(1)}`;
+      let s = grid.get(key);
+      if (!s) {
+        s = { city, lat: 0, lng: 0, n: 0, first: a.date, refs: [] };
+        grid.set(key, s);
+      }
+      s.lat += la; s.lng += lo; s.n += 1; s.refs.push(ref);
+      if (a.date < s.first) s.first = a.date;
+    });
+    const stops = [];
+    grid.forEach((s) => {
+      s.lat /= s.n; s.lng /= s.n;
+      stops.push(s);
+    });
+    stops.sort((a, b) => a.first.localeCompare(b.first));
+    return stops;
+  }
+
+  function tourCityLabel(s) {
+    if (!s.city) return t('fpSpot');
+    return LANG === 'en' ? (s.city.en || s.city.zh) : s.city.zh;
+  }
+
+  function writeTourStatus(msg) {
+    const el = $('#tourStatus');
+    if (el) el.textContent = msg || '';
+  }
+
+  function clearTourHighlight() {
+    mapTrackRefs.forEach(({ layer, color }) =>
+      layer.setStyle({ color, weight: 3, opacity: 0.85 })
+    );
+  }
+
+  function applyTourHighlight(stop) {
+    const active = new Set(stop.refs.map((r) => r.layer));
+    mapTrackRefs.forEach(({ layer, color }) => {
+      if (active.has(layer)) layer.setStyle({ color: '#ff6b35', weight: 5, opacity: 1 });
+      else layer.setStyle({ color, weight: 2, opacity: 0.22 });
+    });
+  }
+
+  function setTourBtn(playing) {
+    const btn = $('#mapTour');
+    if (!btn) return;
+    btn.textContent = t(playing ? 'tourPause' : 'tourPlay');
+    btn.classList.toggle('playing', playing);
+  }
+
+  function stopTour(clearStatus) {
+    if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+    tourPlaying = false;
+    clearTourHighlight();
+    setTourBtn(false);
+    tourStops = [];
+    tourIdx = 0;
+    if (clearStatus !== false) writeTourStatus('');
+  }
+
+  function tourStep() {
+    if (!tourPlaying || !map) return;
+    if (tourIdx >= tourStops.length) {
+      writeTourStatus(t('tourDone'));
+      tourTimer = setTimeout(() => stopTour(true), 1600);
+      return;
+    }
+    const stop = tourStops[tourIdx];
+    applyTourHighlight(stop);
+    map.flyTo([stop.lat, stop.lng], 13, { duration: 1.1, easeLinearity: 0.25 });
+    writeTourStatus(
+      t('tourStatus')
+        .replace('{i}', tourIdx + 1).replace('{n}', tourStops.length)
+        .replace('{city}', tourCityLabel(stop)).replace('{cnt}', stop.n)
+    );
+    tourIdx += 1;
+    tourTimer = setTimeout(tourStep, 3000);
+  }
+
+  function toggleTour() {
+    if (tourPlaying) {           // 暂停（保留进度）
+      if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+      tourPlaying = false;
+      setTourBtn(false);
+      return;
+    }
+    if (!map) return;
+    if (!tourStops.length) {     // 首次/上次已结束 → 重建
+      tourStops = buildTourStops();
+      tourIdx = 0;
+      if (!tourStops.length) { writeTourStatus(t('tracksEmpty')); return; }
+    }
+    tourPlaying = true;
+    setTourBtn(true);
+    tourStep();
+  }
+
+  function bindTour() {
+    const btn = $('#mapTour');
+    if (btn) btn.addEventListener('click', toggleTour);
+    // 用户手动拖动地图即中断巡游，避免镜头被抢（flyTo 不触发 dragstart，无需区分）
+    if (map) map.on('dragstart', () => { if (tourPlaying) stopTour(true); });
   }
 
   /* ----------------------------- 习惯打卡 ----------------------------- */
@@ -1793,6 +1913,16 @@
     fillFilterChips('#mapFilters');          // 地图仍按 type 图例筛选
     const reset = document.getElementById('mapReset');
     if (reset) reset.textContent = t('mapReset');
+    // 巡游按钮：data-i18n 会把它重置为 tourPlay，需按实际播放状态纠正
+    setTourBtn(tourPlaying);
+    if (tourStops.length && tourIdx > 0 && !tourPlaying) {
+      // 暂停中切换语言：按当前站号刷新状态文案
+      const s = tourStops[tourIdx - 1];
+      writeTourStatus(
+        t('tourStatus').replace('{i}', tourIdx).replace('{n}', tourStops.length)
+          .replace('{city}', tourCityLabel(s)).replace('{cnt}', s.n)
+      );
+    }
     // 统计作用域切换按钮文案（本年 / 累计）
     const sc1 = document.querySelector('#statScopeTabs .chip[data-scope="year"]');
     const sc2 = document.querySelector('#statScopeTabs .chip[data-scope="all"]');
@@ -1842,6 +1972,7 @@
     bindMapFilters();
     bindTheme();        // 先应用主题（含深色模式），再初始化地图底图
     renderMap();
+    bindTour();         // 城市巡游控件（依赖已初始化的 map）
     renderTracks();
     renderHabits();
     renderMap();

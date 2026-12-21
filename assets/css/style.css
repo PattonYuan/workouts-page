@@ -363,6 +363,11 @@ a:hover { text-decoration: underline; }
 .track-map .leaflet-popup-content { margin: 12px 14px; font-size: 13px; line-height: 1.5; }
 .track-map .leaflet-popup-content b { color: var(--text); }
 .map-hint { font-size: 13px; margin-top: 10px; }
+.tour-btn { border-color: var(--accent); color: var(--accent); }
+.tour-btn:hover { background: var(--accent); color: #fff; }
+.tour-btn.playing { background: var(--accent); color: #fff; }
+#tourStatus { min-height: 18px; font-weight: 600; color: var(--accent); }
+#tourStatus:empty { display: none; }
 
 /* 足迹地图：年份下拉（复用 chip 外观，修正原生 select 内边距） */
 .fp-year-sel { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 26px;
