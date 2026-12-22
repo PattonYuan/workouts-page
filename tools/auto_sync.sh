@@ -171,12 +171,21 @@ else
   echo "    ⚠️ 桥接生成失败（见日志），不影响运动数据同步"
 fi
 
+# 3.5 标准矢量底图：从真实 GPS 起点自动反查城市边界 + 省界底板（缓存命中约 2s）
+echo "==> [3.5/4] 更新标准矢量底图边界 ..."
+if "$PY" tools/fetch_citygeo.py >> "$PROJ/logs/auto_sync.log" 2>&1; then
+  echo "    底图边界 OK"
+else
+  echo "    ⚠️ 底图边界更新失败（见日志），沿用已有边界"
+fi
+
 # 4. 提交 + 推送（仅在有变化时）
 echo "==> [3/3] 检查变更并提交 ..."
 # 只检测数据文件本身，避免把 untracked 脚本/日志误判为"有变化"。
 # real_data.js（活动摘要）与 real_tracks.js（GPS 轨迹，2026-08 拆分）必须一起提交：
 # 缺少 real_tracks.js 时页面无轨迹，且增量合并会因读不到历史轨迹而逐步丢失它们。
-DATA_FILES="assets/js/real_data.js assets/js/real_tracks.js"
+# real_citygeo.js / real_provincegeo.js 为从轨迹自动反查的标准矢量底图边界。
+DATA_FILES="assets/js/real_data.js assets/js/real_tracks.js assets/js/real_citygeo.js assets/js/real_provincegeo.js"
 _changed=$(git status --porcelain -- $DATA_FILES 2>/dev/null | wc -l | tr -d ' ')
 if [ "$_changed" = "0" ]; then
   # 无变化
@@ -208,11 +217,15 @@ else
   #    会让 bump 静默失败（报 No such file or directory 后继续，留下"数据变了但没 bump"的提交）。
   /usr/bin/sed -i '' "s/real_data.js?v=[0-9a-z]*/real_data.js?v=${_new}/g" "$_idx"
   /usr/bin/sed -i '' "s/real_tracks.js?v=[0-9a-z]*/real_tracks.js?v=${_new}/g" "$_app"
+  /usr/bin/sed -i '' "s/real_citygeo.js?v=[0-9a-z]*/real_citygeo.js?v=${_new}/g" "$_app"
+  /usr/bin/sed -i '' "s/real_provincegeo.js?v=[0-9a-z]*/real_provincegeo.js?v=${_new}/g" "$_app"
   echo "    🔖 版本号 bump → ?v=${_new}"
-  # 校验：两个标签都必须真的改到，否则说明路径/模式失效，避免静默不生效
+  # 校验：标签都必须真的改到，否则说明路径/模式失效，避免静默不生效
   _bump_ok=1
   grep -q "real_data.js?v=${_new}" "$_idx" || { echo "    ⚠️ real_data.js 版本号未生效，请检查 $_idx"; _bump_ok=0; }
   grep -q "real_tracks.js?v=${_new}" "$_app" || { echo "    ⚠️ real_tracks.js 版本号未生效，请检查 $_app"; _bump_ok=0; }
+  grep -q "real_citygeo.js?v=${_new}" "$_app" || { echo "    ⚠️ real_citygeo.js 版本号未生效，请检查 $_app"; _bump_ok=0; }
+  grep -q "real_provincegeo.js?v=${_new}" "$_app" || { echo "    ⚠️ real_provincegeo.js 版本号未生效，请检查 $_app"; _bump_ok=0; }
   if [ "$_bump_ok" != "1" ]; then
     echo "    ❌ 版本号 bump 未生效，中止提交（避免产生无 bump 的数据提交）；修复后重跑即可"
     exit 1

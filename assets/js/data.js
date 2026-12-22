@@ -225,6 +225,19 @@ const FOOTPRINT_CITIES = [
   { zh: '福州', en: 'Fuzhou',     lat: 26.07, lng: 119.30, r: 25 },
 ];
 
+// 省级行政区英文名（与 real_provincegeo.js 的 name 一一对应，符合标准名称）
+const PROVINCE_EN = {
+  '北京市': 'Beijing', '天津市': 'Tianjin', '河北省': 'Hebei', '山西省': 'Shanxi',
+  '内蒙古自治区': 'Inner Mongolia', '辽宁省': 'Liaoning', '吉林省': 'Jilin', '黑龙江省': 'Heilongjiang',
+  '上海市': 'Shanghai', '江苏省': 'Jiangsu', '浙江省': 'Zhejiang', '安徽省': 'Anhui',
+  '福建省': 'Fujian', '江西省': 'Jiangxi', '山东省': 'Shandong', '河南省': 'Henan',
+  '湖北省': 'Hubei', '湖南省': 'Hunan', '广东省': 'Guangdong', '广西壮族自治区': 'Guangxi',
+  '海南省': 'Hainan', '重庆市': 'Chongqing', '四川省': 'Sichuan', '贵州省': 'Guizhou',
+  '云南省': 'Yunnan', '西藏自治区': 'Tibet', '陕西省': 'Shaanxi', '甘肃省': 'Gansu',
+  '青海省': 'Qinghai', '宁夏回族自治区': 'Ningxia', '新疆维吾尔自治区': 'Xinjiang',
+  '台湾省': 'Taiwan, China', '香港特别行政区': 'Hong Kong, China', '澳门特别行政区': 'Macao, China',
+};
+
 /* ----------------------------- 多语言文案 ----------------------------- */
 // 站点支持中英双语，默认英文（见 app.js 的 LANG 设置）。
 // 取值：I18N[LANG][key]，LANG ∈ 'en' | 'zh'。
@@ -246,11 +259,11 @@ const I18N = {
     calWeekdays: '日,一,二,三,四,五,六',
     insStreakWeeks: '连续周数', insWeeksUnit: '周',
     habitLast: '最近',
-    fpByPlace: '按地点聚合', fpAllPoints: '全部起点', fpCityHeat: '城市热度',
+    fpByPlace: '按地点聚合', fpAllPoints: '全部起点', fpCityHeat: '城市热度', fpProvHeat: '省份热度',
     fpSpot: '足迹点', fpCities: '城市', fpSpots: '个足迹点', fpTotalKm: '累计里程',
-    fpAllYears: '全部年份', fpLoadingGeo: '城市边界加载中…',
-    fpHeatFew: '少', fpHeatMany: '多', fpInCities: '个城市中',
-    fpHint: 'GPS 起点聚合（圆越大次数越多） · 城市热度模式：颜色越深运动越多',
+    fpAllYears: '全部年份', fpLoadingGeo: '边界数据加载中…',
+    fpHeatFew: '少', fpHeatMany: '多', fpInCities: '个城市中', fpInProvinces: '个省份中',
+    fpHint: '标准省界矢量底板 · GPS 起点聚合（圆越大次数越多） · 城市/省份热度：颜色越深运动越多',
     less: '少', more: '多',
     filterAll: '全部',
     heroSince: '自 {year} 起记录',
@@ -282,8 +295,7 @@ const I18N = {
     tourStatus: '第 {i}/{n} 站 · {city} · {cnt} 次运动',
     tourDone: '巡游结束',
     mapHint: '真实 GPS 轨迹叠加在地图上 · 点击轨迹查看详情 · 点击上方「轨迹墙」卡片可在地图上聚焦',
-    mapError: '地图组件加载失败（需要联网加载 Leaflet 与地图瓦片）。<br>可继续使用上方「轨迹墙」查看路线轮廓。',
-    mapTileError: '⚠️ 地图底图加载失败（当前网络无法访问瓦片服务）。轨迹线仍可显示，联网后底图会自动出现。',
+    mapError: '地图组件加载失败。<br>可继续使用上方「轨迹墙」查看路线轮廓。',
     mapDistance: '距离', mapDuration: '时长', mapElev: '爬升', mapHr: '心率',
     habitEmpty: '今年暂无习惯打卡记录。',
     habitStreak: '连续 {n} 天', habitDays: '打卡天数',
@@ -307,11 +319,11 @@ const I18N = {
     calWeekdays: 'Su,Mo,Tu,We,Th,Fr,Sa',
     insStreakWeeks: 'Week Streak', insWeeksUnit: 'wks',
     habitLast: 'Last',
-    fpByPlace: 'By place', fpAllPoints: 'All start points', fpCityHeat: 'City heat',
+    fpByPlace: 'By place', fpAllPoints: 'All start points', fpCityHeat: 'City heat', fpProvHeat: 'Province heat',
     fpSpot: 'Spot', fpCities: 'cities', fpSpots: 'spots', fpTotalKm: 'total distance',
-    fpAllYears: 'All years', fpLoadingGeo: 'Loading city boundaries…',
-    fpHeatFew: 'Few', fpHeatMany: 'Many', fpInCities: 'cities',
-    fpHint: 'GPS start points (bigger bubble = more visits) · City heat: darker = more activities',
+    fpAllYears: 'All years', fpLoadingGeo: 'Loading boundaries…',
+    fpHeatFew: 'Few', fpHeatMany: 'Many', fpInCities: 'cities', fpInProvinces: 'provinces',
+    fpHint: 'Standard province vector basemap · GPS start points (bigger bubble = more visits) · City/province heat: darker = more activities',
     less: 'Less', more: 'More',
     filterAll: 'All',
     heroSince: 'Recording since {year}',
@@ -343,8 +355,7 @@ const I18N = {
     tourStatus: 'Stop {i}/{n} · {city} · {cnt} activities',
     tourDone: 'Tour finished',
     mapHint: 'Real GPS tracks overlaid on the map · click a track for details · click a "Track Wall" card above to focus it on the map',
-    mapError: 'Map component failed to load (needs internet for Leaflet & tiles).<br>You can still use the "Track Wall" above to see route shapes.',
-    mapTileError: '⚠️ Map basemap failed to load (tiles unreachable on this network). Track lines still show; basemap appears when online.',
+    mapError: 'Map component failed to load.<br>You can still use the "Track Wall" above to see route shapes.',
     mapDistance: 'Distance', mapDuration: 'Duration', mapElev: 'Elevation', mapHr: 'Heart Rate',
     habitEmpty: 'No habit check-ins this year.',
     habitStreak: 'Streak {n} days', habitDays: 'Days',

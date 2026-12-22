@@ -19,3 +19,6 @@ logs/
 .keep_state.json
 .coros_state.json
 
+# 标准行政区 GeoJSON 下载缓存（可由 tools/fetch_citygeo.py 重建）
+tools/.geo_cache/
+

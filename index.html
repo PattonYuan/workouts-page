@@ -6,10 +6,8 @@
   <title>My Workouts</title>
   <meta id="metaDesc" name="description" content="Personal workout journal · Running / Cycling / Training / Habits" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃</text></svg>" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221a" />
-  <!-- Leaflet 地图库（轨迹地图底图） -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        crossorigin="" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222a" />
+  <!-- 标准矢量地图底板由本地 GeoJSON 渲染，无第三方境外瓦片 -->
 </head>
 <body>
   <!-- ===================== 顶部导航 ===================== -->
@@ -185,9 +183,10 @@
           <button class="chip active" data-fp="cluster" data-i18n="fpByPlace">By place</button>
           <button class="chip" data-fp="all" data-i18n="fpAllPoints">All start points</button>
           <button class="chip" data-fp="city" data-i18n="fpCityHeat">City heat</button>
+          <button class="chip" data-fp="province" data-i18n="fpProvHeat">Province heat</button>
         </div>
       </div>
-      <!-- 年份筛选：对 聚合/明细/城市热度 三种模式都生效 -->
+      <!-- 年份筛选：对 聚合/明细/城市热度/省份热度 四种模式都生效 -->
       <div class="filters" id="fpYearFilters" style="margin-bottom:10px">
         <select id="fpYearSel" class="chip fp-year-sel"><!-- JS 填充 --></select>
       </div>
@@ -210,9 +209,8 @@
   </footer>
 
   <script src="assets/js/real_data.js?v=20261222a"></script>
-  <script src="assets/js/data.js?v=20261221a"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          crossorigin="" referrerpolicy="no-referrer"></script>
-  <script src="assets/js/app.js?v=20261221a"></script>
+  <script src="assets/js/data.js?v=20261222a"></script>
+  <script src="assets/js/vectormap.js?v=20261222a"></script>
+  <script src="assets/js/app.js?v=20261222a"></script>
 </body>
 </html>

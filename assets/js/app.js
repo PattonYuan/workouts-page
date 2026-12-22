@@ -236,9 +236,8 @@
   }
 
   /* ----------------------------- 轨迹地图状态 ----------------------------- */
-  let map = null;
-  let mapTile = null;
-  let mapTrackGroup = null;
+  let map = null;               // GeoView 实例（标准矢量底图，无第三方瓦片）
+  let mapProvLoaded = false;    // 省界底板是否已注入
   const mapFilter = new Set(['run', 'walk', 'ride', 'hike', 'moto']);
   let mapTrackRefs = [];        // [{ act, layer, color }]
   let currentTrackActs = [];    // 轨迹墙当前展示的 12 条，用于点击联动
@@ -1134,83 +1133,77 @@
     };
   }
 
-  /* ----------------------------- 轨迹地图 ----------------------------- */
-  function mapTileUrl() {
-    // CARTO 强制 API key（水印）、OSM 主站国内不稳定，改用 Esri Canvas 灰阶底图：
-    // 无 key、全球 CDN 国内访问快，且自带亮/暗两套风格。
-    // 注意 Esri 模板是 {z}/{y}/{x}（y 在前），最大层级 16。
-    const dark = document.body.classList.contains('dark');
-    const svc = dark ? 'Canvas/World_Dark_Gray_Base' : 'Canvas/World_Light_Gray_Base';
-    return `https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`;
+  /* ----------------------------- 轨迹地图（标准矢量底板） ----------------------------- */
+  // 底图数据为本地托管的合规标准行政区 GeoJSON（34 省级 + 九段线），无任何境外瓦片
+  let _provLoading = false;
+  function loadProvinceGeo() {
+    if (typeof window.REAL_PROVINCEGEO !== 'undefined' || _provLoading) return;
+    _provLoading = true;
+    const s = document.createElement('script');
+    s.src = 'assets/js/real_provincegeo.js?v=20261222a';
+    s.onload = () => { _provLoading = false; drawProvinceBase(); };
+    s.onerror = () => { _provLoading = false; };
+    document.head.appendChild(s);
   }
-  function mapAttribution() {
-    return 'Tiles &copy; Esri — Esri, HERE, Garmin, FAO, NOAA, USGS';
+
+  function drawProvinceBase() {
+    const geo = window.REAL_PROVINCEGEO;
+    if (!geo) return;
+    [map, fpMap].forEach((v) => {
+      if (!v) return;
+      v.clear('base');
+      v.addGeoJSON('base', geo, (f) => {
+        const isJD = f.properties.adchar === 'JD' || String(f.properties.adcode).indexOf('JD') >= 0;
+        return isJD ? { cls: 'gv-jd' } : {};
+      });
+    });
   }
 
   function initMap() {
     if (map) return;
     const el = $('#trackMap');
     if (!el) return;
-    if (typeof L === 'undefined') {
+    if (typeof window.GeoView === 'undefined') {
       el.innerHTML =
         '<div style="height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)">' +
         t('mapError') + '</div>';
       return;
     }
-    map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false })
-      .setView([22.55, 114.06], 11); // 默认深圳，随后按轨迹自适应
-    mapTile = L.tileLayer(mapTileUrl(), {
-      subdomains: 'abcd', maxZoom: 16, attribution: mapAttribution(),
-      errorTileUrl:
-        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
-    }).addTo(map);
-    // 瓦片因网络受限加载失败时给出提示（底图可能为空，但轨迹线仍会绘制）
-    let tileErrors = 0;
-    mapTile.on('tileerror', () => {
-      tileErrors++;
-      const hint = $('.map-hint');
-      if (tileErrors > 8 && hint && !hint.dataset.warn) {
-        hint.dataset.warn = '1';
-        hint.textContent = t('mapTileError');
-      }
-    });
-    mapTrackGroup = L.layerGroup().addTo(map);
-    window.addEventListener('resize', () => map && map.invalidateSize());
+    map = new window.GeoView(el);
+    map.onDrag = () => { if (tourPlaying) stopTour(true); };
+    loadProvinceGeo();
   }
 
   function drawTracksOnMap() {
-    if (!map || !mapTrackGroup) return;
+    if (!map) return;
     // 轨迹重建会让巡游持有的 layer 引用失效 → 先终止巡游
     if (tourPlaying || tourStops.length) stopTour(true);
-    mapTrackGroup.clearLayers();
+    map.clear('tracks');
     mapTrackRefs = [];
     const year = currentYear;
     const acts = ACTIVITIES.filter(
-      (a) => a.date.startsWith(year) && a.track && a.track.length >= 2 && mapFilter.has(a.type)
+      (a) => a.date.startsWith(String(year)) && a.track && a.track.length >= 2 && mapFilter.has(a.type)
     );
-    let bounds = null;
+    const allPts = [];
     acts.forEach((a) => {
       const color = SPORT[a.type].color;
-      const latlngs = a.track.map((p) => [p[0], p[1]]);
-      const layer = L.polyline(latlngs, { color, weight: 3, opacity: 0.85, lineCap: 'round', lineJoin: 'round' });
-      layer.bindPopup(
+      const popup =
         `<div style="min-width:172px">
           <div style="font-size:15px;font-weight:700;margin-bottom:2px">${SPORT[a.type].icon} ${actTitle(a)}</div>
-          <div style="color:#5b6675;font-size:12px;margin-bottom:6px">${fmtDate(a.date)}</div>
+          <div style="color:var(--muted);font-size:12px;margin-bottom:6px">${fmtDate(a.date)}</div>
           <div>${t('mapDistance')} <b>${a.distanceKm ? a.distanceKm.toFixed(1) : '—'}</b> km</div>
           <div>${t('mapDuration')} <b>${fmtDuration(a.movingTimeSec)}</b></div>
           ${a.elevationM ? `<div>${t('mapElev')} <b>${a.elevationM}</b> m</div>` : ''}
           ${a.avgHr ? `<div>${t('mapHr')} <b>${a.avgHr}</b> bpm</div>` : ''}
-        </div>`
-      );
-      layer.addTo(mapTrackGroup);
-      mapTrackRefs.push({ act: a, layer, color });
-      const b = layer.getBounds();
-      bounds = bounds ? bounds.extend(b) : b;
+        </div>`;
+      const layer = map.addPath('tracks', window.GeoProjection.pathOfLatLngs(a.track), {
+        stroke: color, width: 2, opacity: 0.85,
+        onClick: () => map.showPopup(popup, a.track[0][0], a.track[0][1]),
+      });
+      mapTrackRefs.push({ act: a, layer, color, popup });
+      a.track.forEach((p) => allPts.push(p));
     });
-    if (bounds && bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
-    }
+    if (allPts.length) map.fitBounds(allPts, { padding: 0.08, maxSpan: 1.5 });
   }
 
   function renderMap() {
@@ -1220,8 +1213,15 @@
   }
 
   function applyMapTheme() {
-    if (map && mapTile) mapTile.setUrl(mapTileUrl());
-    if (fpMap && fpTile) fpTile.setUrl(mapTileUrl());
+    const dark = document.body.classList.contains('dark');
+    if (map) map.setTheme(dark);
+    if (fpMap) fpMap.setTheme(dark);
+  }
+
+  function trackBoundsPts() {
+    const pts = [];
+    mapTrackRefs.forEach(({ act }) => { if (act.track) act.track.forEach((p) => pts.push(p)); });
+    return pts;
   }
 
   function focusTrackOnMap(a) {
@@ -1234,10 +1234,9 @@
       drawTracksOnMap();
     }
     if (!a.track || a.track.length < 2) return;
-    const b = L.latLngBounds(a.track.map((p) => [p[0], p[1]]));
     const ref = mapTrackRefs.find((r) => r.act === a);
-    map.flyToBounds(b, { padding: [60, 60], maxZoom: 16, duration: 0.8 });
-    if (ref) setTimeout(() => ref.layer.openPopup(), 850);
+    map.flyTo(a.track, { padding: 0.35, maxSpan: 1.2, duration: 800 });
+    if (ref) setTimeout(() => map.showPopup(ref.popup, a.track[0][0], a.track[0][1]), 850);
     document.getElementById('trackmap').scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -1252,10 +1251,8 @@
     );
     const reset = $('#mapReset');
     if (reset) reset.addEventListener('click', () => {
-      if (map && mapTrackGroup) {
-        const b = mapTrackGroup.getBounds();
-        if (b.isValid()) map.fitBounds(b, { padding: [24, 24], maxZoom: 15 });
-      }
+      const pts = trackBoundsPts();
+      if (map && pts.length) map.fitBounds(pts, { padding: 0.08, maxSpan: 1.5, animate: true });
     });
   }
 
@@ -1297,17 +1294,21 @@
     if (el) el.textContent = msg || '';
   }
 
+  function setTrackStyle(layer, color, width, opacity) {
+    layer.setAttribute('stroke', color);
+    layer.setAttribute('stroke-width', width);
+    layer.setAttribute('stroke-opacity', opacity);
+  }
+
   function clearTourHighlight() {
-    mapTrackRefs.forEach(({ layer, color }) =>
-      layer.setStyle({ color, weight: 3, opacity: 0.85 })
-    );
+    mapTrackRefs.forEach(({ layer, color }) => setTrackStyle(layer, color, 2, 0.85));
   }
 
   function applyTourHighlight(stop) {
     const active = new Set(stop.refs.map((r) => r.layer));
     mapTrackRefs.forEach(({ layer, color }) => {
-      if (active.has(layer)) layer.setStyle({ color: '#ff6b35', weight: 5, opacity: 1 });
-      else layer.setStyle({ color, weight: 2, opacity: 0.22 });
+      if (active.has(layer)) setTrackStyle(layer, '#ff6b35', 3.5, 1);
+      else setTrackStyle(layer, color, 1.5, 0.2);
     });
   }
 
@@ -1337,7 +1338,11 @@
     }
     const stop = tourStops[tourIdx];
     applyTourHighlight(stop);
-    map.flyTo([stop.lat, stop.lng], 13, { duration: 1.1, easeLinearity: 0.25 });
+    const pts = [];
+    stop.refs.forEach((r) => { if (r.act.track) r.act.track.forEach((p) => pts.push(p)); });
+    map.flyTo(pts.length ? pts : [[stop.lat, stop.lng]], {
+      padding: 0.25, maxSpan: 1.5, duration: 1000,
+    });
     writeTourStatus(
       t('tourStatus')
         .replace('{i}', tourIdx + 1).replace('{n}', tourStops.length)
@@ -1368,8 +1373,7 @@
   function bindTour() {
     const btn = $('#mapTour');
     if (btn) btn.addEventListener('click', toggleTour);
-    // 用户手动拖动地图即中断巡游，避免镜头被抢（flyTo 不触发 dragstart，无需区分）
-    if (map) map.on('dragstart', () => { if (tourPlaying) stopTour(true); });
+    // 用户手动拖动/缩放即中断巡游：已在 initMap 中通过 GeoView.onDrag 绑定
   }
 
   /* ----------------------------- 习惯打卡 ----------------------------- */
@@ -1462,11 +1466,11 @@
   }
 
   /* ----------------------------- 足迹地图 ----------------------------- */
-  let fpMap = null, fpTile = null, fpClusterGroup = null, fpDetailGroup = null,
-      fpCityGroup = null, fpLegend = null, fpMode = 'cluster';
+  let fpMap = null, fpLegend = null, fpMode = 'cluster';
   let fpData = null, _fpKey = null;  // 聚类缓存按 fpYear 分键，切年/轨迹注入后必须清
   let fpYear = null;                 // 年份筛选：null = 全部年份
   const _fpCityCache = {};           // 城市热度缓存：yearKey -> {byAd, maxN}
+  const _fpProvCache = {};           // 省份热度缓存：yearKey -> {byAd, maxN}
   let _fpGeoLoading = false;         // 城市边界脚本懒加载中
 
   // 聚类点 → 城市标注：在锚点匹配半径内取「归属度」最高者（dist/r 最小），
@@ -1621,15 +1625,45 @@
     return [(b[1] + b[3]) / 2, (b[0] + b[2]) / 2]; // [lat, lng]
   }
 
-  // 城市边界脚本懒加载（304KB，与 real_tracks.js 同款异步注入）
+  // 城市边界脚本懒加载（自动反查生成，与 real_tracks.js 同款异步注入）
   function loadCityGeo() {
     if (typeof window.REAL_CITYGEO !== 'undefined' || _fpGeoLoading) return;
     _fpGeoLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_citygeo.js?v=20260830k';
+    s.src = 'assets/js/real_citygeo.js?v=20261222a';
     s.onload = () => { _fpGeoLoading = false; drawFootprint(); };
     s.onerror = () => { _fpGeoLoading = false; console.warn('real_citygeo.js 加载失败，城市热度模式不可用'); };
     document.head.appendChild(s);
+  }
+
+  function showFpLegend(maxN) {
+    if (!fpLegend) return;
+    fpLegend.style.display = '';
+    fpLegend.innerHTML =
+      `<span>${t('fpHeatFew')}</span>` +
+      `<span class="fp-legend-bar"></span>` +
+      `<span>${t('fpHeatMany')} (${maxN})</span>`;
+  }
+  function hideFpLegend() { if (fpLegend) fpLegend.style.display = 'none'; }
+
+  function featBboxOf(f) {
+    let b = [181, 91, -181, -91];
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    polys.forEach((poly) => poly[0] && poly[0].forEach(([x, y]) => {
+      if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y;
+      if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
+    }));
+    return b;
+  }
+
+  function hitFeatPoints(feats, byAd) {
+    const pts = [];
+    feats.forEach((f) => {
+      if (!byAd.has(f.properties.adcode)) return;
+      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      polys.forEach((poly) => poly[0] && poly[0].forEach(([x, y]) => pts.push([y, x])));
+    });
+    return pts;
   }
 
   function drawCityHeat() {
@@ -1641,118 +1675,164 @@
     const heat = computeCityHeat();
     const byAd = heat.byAd, maxN = heat.maxN;
     const nActs = [...byAd.values()].reduce((s, c) => s + c.n, 0);
+    const totalKm = [...byAd.values()].reduce((s, c) => s + c.km, 0);
 
-    fpClusterGroup && fpMap.removeLayer(fpClusterGroup);
-    fpDetailGroup && fpMap.removeLayer(fpDetailGroup);
-    fpMap.removeLayer(fpCityGroup);
-    if (fpLegend) fpLegend.getContainer().style.display = '';
+    fpMap.clear('heat'); fpMap.clear('markers'); fpMap.clear('labels');
+    showFpLegend(maxN);
 
-    fpCityGroup.clearLayers();
-    L.geoJSON(window.REAL_CITYGEO, {
-      style: (feat) => {
-        const h = byAd.get(feat.properties.adcode);
-        const tt = h ? Math.sqrt(h.n / maxN) : 0;
-        return {
-          color: '#a83232', weight: tt > 0 ? 1.2 : 0.6,
-          opacity: tt > 0 ? 0.9 : 0.35,
-          fillColor: heatColor(tt),
-          fillOpacity: tt > 0 ? 0.3 + tt * 0.45 : 0.05,
-        };
-      },
-      onEachFeature: (feat, layer) => {
-        const c = byAd.get(feat.properties.adcode);
-        if (!c) return;
-        const label = LANG === 'en' ? cityNameEn(c.name) : c.name;
-        const typesTxt = Object.entries(c.types).sort((x, y) => y[1] - x[1])
-          .map(([k, n]) => `${sportLabel(k)} ×${n}`).join(' · ');
-        layer.bindPopup(
-          `<b>${label}</b><br>${c.n} ${t('statWorkoutUnit')} · ${c.km.toLocaleString()} km` +
-          `<br>${typesTxt}<br><span style="opacity:.65">${c.first} → ${c.last}</span>`);
-        layer.on('mouseover', () => layer.setStyle({ weight: 2, opacity: 1 }));
-        layer.on('mouseout', () => layer.setStyle({ weight: 1.2, opacity: 0.9 }));
-        // 常驻城市名标签（浅色描边，叠在地图上清晰可读）
-        const ctr = featCenter(feat);
-        const mk = L.marker(ctr, {
-          interactive: false,
-          icon: L.divIcon({
-            className: 'fp-city-pin',
-            html: `<span>${label}</span>`,
-            iconSize: [0, 0],
-          }),
-        });
-        fpCityGroup.addLayer(mk);
-      },
-    }).addTo(fpCityGroup);
-    fpCityGroup.addTo(fpMap);
-
-    // 统计行 + 图例
-    $('#fpStats').innerHTML =
-      `<b>${byAd.size}</b> / ${FOOTPRINT_CITIES.length} ${t('fpInCities')} · ` +
-      `<b>${nActs}</b> ${t('statWorkoutUnit')} · ${t('fpTotalKm')} ` +
-      `<b>${[...byAd.values()].reduce((s, c) => s + c.km, 0).toLocaleString()} km</b>`;
-    const lg = fpLegend && fpLegend.getContainer();
-    if (lg) {
-      lg.innerHTML =
-        `<span>${t('fpHeatFew')}</span>` +
-        `<span class="fp-legend-bar"></span>` +
-        `<span>${t('fpHeatMany')} (${maxN})</span>`;
-    }
-
-    // 视角：有数据城市的整体范围（无数据则全国）
-    const pts = [];
-    window.REAL_CITYGEO.features.forEach((f) => {
-      if (!byAd.get(f.properties.adcode)) return;
-      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-      polys.forEach((poly) => poly[0] && poly[0].forEach(([x, y]) => pts.push([y, x])));
+    fpMap.addGeoJSON('heat', window.REAL_CITYGEO, (feat) => {
+      const h = byAd.get(feat.properties.adcode);
+      const tt = h ? Math.sqrt(h.n / maxN) : 0;
+      return {
+        stroke: '#a83232', width: tt > 0 ? 1.2 : 0.6,
+        opacity: tt > 0 ? 0.9 : 0.35,
+        fill: heatColor(tt),
+        fillOpacity: tt > 0 ? 0.3 + tt * 0.45 : 0.05,
+      };
+    }, (feat, path) => {
+      const c = byAd.get(feat.properties.adcode);
+      if (!c) return;
+      const label = LANG === 'en' ? cityNameEn(c.name) : c.name;
+      const typesTxt = Object.entries(c.types).sort((x, y) => y[1] - x[1])
+        .map(([k, n]) => `${sportLabel(k)} ×${n}`).join(' · ');
+      const popup =
+        `<b>${label}</b><br>${c.n} ${t('statWorkoutUnit')} · ${c.km.toLocaleString()} km` +
+        `<br>${typesTxt}<br><span style="opacity:.65">${c.first} → ${c.last}</span>`;
+      const ctr = featCenter(feat);
+      path.addEventListener('click', (e) => { e.stopPropagation(); fpMap.showPopup(popup, ctr[0], ctr[1]); });
+      path.addEventListener('mouseover', () => path.setAttribute('stroke-width', 2.4));
+      path.addEventListener('mouseout', () => path.setAttribute('stroke-width', 1.2));
+      fpMap.addLabel('labels', ctr[0], ctr[1], label, { size: 10 });
     });
-    if (pts.length) {
-      const b = L.latLngBounds(pts);
-      if (b.isValid()) {
-        const cur = fpMap.getBounds();
-        if (!cur.intersects(b)) fpMap.fitBounds(b, { padding: [30, 30], maxZoom: 10 });
+
+    $('#fpStats').innerHTML =
+      `<b>${byAd.size}</b> / ${window.REAL_CITYGEO.features.length} ${t('fpInCities')} · ` +
+      `<b>${nActs}</b> ${t('statWorkoutUnit')} · ${t('fpTotalKm')} <b>${totalKm.toLocaleString()} km</b>`;
+
+    const pts = hitFeatPoints(window.REAL_CITYGEO.features, byAd);
+    if (pts.length) fpMap.fitBounds(pts, { padding: 0.08, maxSpan: 48 });
+  }
+
+  /* ---------- 省份热度（choropleth）：标准省界 + 九段线，按 GPS 起点归属省份 ---------- */
+  function provinceNameEn(zhName) {
+    if (typeof PROVINCE_EN !== 'undefined' && PROVINCE_EN[zhName]) return PROVINCE_EN[zhName];
+    return zhName.replace(/(特别行政区|自治区|省|市)$/, '');
+  }
+
+  function computeProvinceHeat() {
+    const key = fpYear || 'all';
+    if (_fpProvCache[key]) return _fpProvCache[key];
+    const geo = window.REAL_PROVINCEGEO;
+    const feats = geoFeaturesOf(geo).filter((f) =>
+      f.properties.adchar !== 'JD' && String(f.properties.adcode).indexOf('JD') < 0);
+    const idx = feats.map((f) => ({ f, b: featBboxOf(f) }));
+    const byAd = new Map();
+    fpActs().forEach((a) => {
+      const x = a.track[0][1], y = a.track[0][0];  // [lng, lat]
+      for (const it of idx) {
+        if (x < it.b[0] || x > it.b[2] || y < it.b[1] || y > it.b[3]) continue;
+        if (!pointInGeometry(x, y, it.f.geometry)) continue;
+        const ad = it.f.properties.adcode;
+        let c = byAd.get(ad);
+        if (!c) {
+          c = { ad, name: it.f.properties.name, n: 0, km: 0, types: {}, first: a.date, last: a.date, cities: new Set() };
+          byAd.set(ad, c);
+        }
+        c.n += 1; c.km += a.distanceKm || 0;
+        c.types[a.type] = (c.types[a.type] || 0) + 1;
+        const city = fpCityFor(y, x);
+        if (city) c.cities.add(city.zh);
+        if (a.date < c.first) c.first = a.date;
+        if (a.date > c.last) c.last = a.date;
+        break;
       }
+    });
+    let maxN = 1;
+    byAd.forEach((c) => { if (c.n > maxN) maxN = c.n; c.km = Math.round(c.km); });
+    const res = { byAd, maxN };
+    _fpProvCache[key] = res;
+    return res;
+  }
+
+  function geoFeaturesOf(geo) { return (geo && geo.features) || []; }
+
+  function drawProvinceHeat() {
+    if (typeof window.REAL_PROVINCEGEO === 'undefined') {
+      $('#fpStats').textContent = t('fpLoadingGeo');
+      loadProvinceGeo();
+      return;
     }
+    drawProvinceBase();
+    const heat = computeProvinceHeat();
+    const byAd = heat.byAd, maxN = heat.maxN;
+    const nActs = [...byAd.values()].reduce((s, c) => s + c.n, 0);
+    const totalKm = [...byAd.values()].reduce((s, c) => s + c.km, 0);
+
+    fpMap.clear('heat'); fpMap.clear('markers'); fpMap.clear('labels');
+    showFpLegend(maxN);
+
+    fpMap.addGeoJSON('heat', window.REAL_PROVINCEGEO, (feat) => {
+      const isJD = feat.properties.adchar === 'JD' || String(feat.properties.adcode).indexOf('JD') >= 0;
+      if (isJD) return { stroke: '#a83232', width: 1.2, opacity: 0.75, fill: 'none' };
+      const h = byAd.get(feat.properties.adcode);
+      const tt = h ? Math.sqrt(h.n / maxN) : 0;
+      return {
+        stroke: '#a83232', width: tt > 0 ? 1.2 : 0.6,
+        opacity: tt > 0 ? 0.9 : 0.35,
+        fill: heatColor(tt),
+        fillOpacity: tt > 0 ? 0.3 + tt * 0.45 : 0.05,
+      };
+    }, (feat, path) => {
+      const c = byAd.get(feat.properties.adcode);
+      if (!c) return;
+      const label = LANG === 'en' ? provinceNameEn(c.name) : c.name.replace(/(特别行政区|自治区|省|市)$/, '');
+      const typesTxt = Object.entries(c.types).sort((x, y) => y[1] - x[1])
+        .map(([k, n]) => `${sportLabel(k)} ×${n}`).join(' · ');
+      const popup =
+        `<b>${LANG === 'en' ? provinceNameEn(c.name) : c.name}</b>` +
+        `<br>${c.n} ${t('statWorkoutUnit')} · ${c.km.toLocaleString()} km` +
+        `<br>${t('fpCities')} <b>${c.cities.size}</b> · ${typesTxt}` +
+        `<br><span style="opacity:.65">${c.first} → ${c.last}</span>`;
+      const ctr = featCenter(feat);
+      path.addEventListener('click', (e) => { e.stopPropagation(); fpMap.showPopup(popup, ctr[0], ctr[1]); });
+      path.addEventListener('mouseover', () => path.setAttribute('stroke-width', 2.4));
+      path.addEventListener('mouseout', () => path.setAttribute('stroke-width', 1.2));
+      if (c.n >= 2) fpMap.addLabel('labels', ctr[0], ctr[1], label, { size: 10 });
+    });
+
+    $('#fpStats').innerHTML =
+      `<b>${byAd.size}</b> / 34 ${t('fpInProvinces')} · ` +
+      `<b>${nActs}</b> ${t('statWorkoutUnit')} · ${t('fpTotalKm')} <b>${totalKm.toLocaleString()} km</b>`;
+    fpMap.flyToBox(window.GeoProjection.CHINA_BOX.slice(), 500);
   }
 
   function initFootprint() {
     if (fpMap) return;
     const el = $('#footprintMap');
     if (!el) return;
-    if (typeof L === 'undefined') {
+    if (typeof window.GeoView === 'undefined') {
       el.innerHTML =
         '<div style="height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)">' +
         t('mapError') + '</div>';
       return;
     }
-    fpMap = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false });
-    // 必须先给初始视图：无 center/zoom 时 add circleMarker 会抛 "Set map center and zoom first"，
-    // 后续 fitBounds 只能调整、不能代替初始视图
-    fpMap.setView([33.5, 110.0], 4);
-    fpTile = L.tileLayer(mapTileUrl(), {
-      subdomains: 'abcd', maxZoom: 16, attribution: mapAttribution(),
-      errorTileUrl:
-        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
-    }).addTo(fpMap);
-    fpClusterGroup = L.layerGroup();
-    fpDetailGroup = L.layerGroup();
-    fpCityGroup = L.layerGroup();
-    // 城市热度图例（仅 city 模式显示）
-    fpLegend = L.control({ position: 'bottomright' });
-    fpLegend.onAdd = () => {
-      const d = L.DomUtil.create('div', 'fp-legend');
-      d.style.display = 'none';
-      return d;
-    };
-    fpLegend.addTo(fpMap);
-    window.addEventListener('resize', () => { fpMap && fpMap.invalidateSize(); equalizeMonthRow(); });
+    fpMap = new window.GeoView(el);
+    fpLegend = document.createElement('div');
+    fpLegend.className = 'fp-legend';
+    fpLegend.style.display = 'none';
+    el.appendChild(fpLegend);
+    loadProvinceGeo();
+    window.addEventListener('resize', () => equalizeMonthRow());
   }
 
   function drawFootprint() {
     initFootprint();
     if (!fpMap) return;
     renderFpYearSelect();   // 年份选项随轨迹注入/语言变化重建
+    drawProvinceBase();
     if (fpMode === 'city') { drawCityHeat(); return; }
-    if (fpLegend) fpLegend.getContainer().style.display = 'none';
+    if (fpMode === 'province') { drawProvinceHeat(); return; }
+    hideFpLegend();
     const data = computeFootprint();
     if (!data.length) {
       $('#fpStats').textContent = t('tracksEmpty');
@@ -1765,8 +1845,7 @@
       `<b>${cities.size}</b> ${t('fpCities')} · <b>${data.length}</b> ${t('fpSpots')} · ` +
       `${t('fpTotalKm')} <b>${totalKm.toFixed(0)} km</b>`;
 
-    fpClusterGroup.clearLayers();
-    fpDetailGroup.clearLayers();
+    fpMap.clear('heat'); fpMap.clear('markers'); fpMap.clear('labels');
     data.forEach((c) => {
       const mainType = Object.entries(c.types).sort((x, y) => y[1] - x[1])[0][0];
       const color = (SPORT[mainType] || {}).color || '#2f80ed';
@@ -1775,29 +1854,23 @@
         .map(([k, n]) => `${sportLabel(k)} ×${n}`).join(' · ');
       const popup = `<b>${placeLabel}</b><br>${c.n} ${t('statWorkoutUnit')} · ${c.km.toFixed(1)} km` +
         `<br>${typesTxt}<br><span style="opacity:.65">${c.first} → ${c.last}</span>`;
-      L.circleMarker([c.lat, c.lng], {
-        radius: 7 + Math.sqrt(c.n) * 3, color, fillColor: color,
-        fillOpacity: 0.32, weight: 1.5, opacity: 0.85,
-      }).bindPopup(popup).addTo(fpClusterGroup);
-
-      c.acts.forEach((a) => {
-        const ac = (SPORT[a.type] || {}).color || '#2f80ed';
-        L.circleMarker([a.track[0][0], a.track[0][1]], {
-          radius: 3.5, color: ac, fillColor: ac, fillOpacity: 0.8, weight: 0,
-        }).bindPopup(`${a.date} · ${actTitle(a)} · ${a.distanceKm.toFixed(1)}km`)
-          .addTo(fpDetailGroup);
+      fpMap.addCircle('heat', c.lat, c.lng, 7 + Math.sqrt(c.n) * 3, {
+        fill: color, fillOpacity: 0.32, width: 1.5, opacity: 0.85,
+        onClick: () => fpMap.showPopup(popup, c.lat, c.lng),
       });
+
+      if (fpMode === 'all') {
+        c.acts.forEach((a) => {
+          const ac = (SPORT[a.type] || {}).color || '#2f80ed';
+          const pt = `${a.date} · ${actTitle(a)} · ${a.distanceKm.toFixed(1)}km`;
+          fpMap.addCircle('markers', a.track[0][0], a.track[0][1], 3.5, {
+            fill: ac, fillOpacity: 0.8, width: 0,
+            onClick: () => fpMap.showPopup(pt, a.track[0][0], a.track[0][1]),
+          });
+        });
+      }
     });
-    // 切换视图：聚合 / 明细（先移除再挂，避免重复图层）
-    fpMap.removeLayer(fpClusterGroup);
-    fpMap.removeLayer(fpDetailGroup);
-    fpMap.removeLayer(fpCityGroup);
-    (fpMode === 'cluster' ? fpClusterGroup : fpDetailGroup).addTo(fpMap);
-    const b = L.latLngBounds(data.map((c) => [c.lat, c.lng]));
-    if (b.isValid()) {
-      const cur = fpMap.getBounds();
-      if (!cur.intersects(b) || fpMap.getZoom() == null) fpMap.fitBounds(b, { padding: [30, 30], maxZoom: 13 });
-    }
+    fpMap.fitBounds(data.map((c) => [c.lat, c.lng]), { padding: 0.1, maxSpan: 48 });
   }
 
   // 年份下拉（select 比 10 个 chip 紧凑，且对三种模式统一生效）
