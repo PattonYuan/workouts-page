@@ -50767,6 +50767,28 @@ window.REALDATA = {
       "elevationM": 2,
       "avgHr": 107,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "23:13",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.96,
+      "movingTimeSec": 817,
+      "elevationM": 2,
+      "avgHr": 99,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:39",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.93,
+      "movingTimeSec": 531,
+      "elevationM": 0,
+      "avgHr": 124,
+      "source": "coros"
     }
   ],
   "checkins": [
