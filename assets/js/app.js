@@ -1140,7 +1140,7 @@
     if (typeof window.REAL_PROVINCEGEO !== 'undefined' || _provLoading) return;
     _provLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_provincegeo.js?v=20261223a';
+    s.src = 'assets/js/real_provincegeo.js?v=20261225a';
     s.onload = () => { _provLoading = false; drawProvinceBase(); };
     s.onerror = () => { _provLoading = false; };
     document.head.appendChild(s);
@@ -1630,7 +1630,7 @@
     if (typeof window.REAL_CITYGEO !== 'undefined' || _fpGeoLoading) return;
     _fpGeoLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_citygeo.js?v=20261223a';
+    s.src = 'assets/js/real_citygeo.js?v=20261225a';
     s.onload = () => { _fpGeoLoading = false; drawFootprint(); };
     s.onerror = () => { _fpGeoLoading = false; console.warn('real_citygeo.js 加载失败，城市热度模式不可用'); };
     document.head.appendChild(s);
@@ -1932,7 +1932,7 @@
     }
     _tracksLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_tracks.js?v=20261223a';
+    s.src = 'assets/js/real_tracks.js?v=20261225a';
     s.onload = () => { if (hydrateTracks()) redrawTrackViews(); };
     s.onerror = () => console.warn('real_tracks.js 加载失败，轨迹墙/地图将显示占位图');
     document.head.appendChild(s);

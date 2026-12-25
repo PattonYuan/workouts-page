@@ -50789,6 +50789,39 @@ window.REALDATA = {
       "elevationM": 0,
       "avgHr": 124,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "23:47",
+      "type": "workout",
+      "title": "力量训练",
+      "distanceKm": 0.0,
+      "movingTimeSec": 663,
+      "elevationM": 0,
+      "avgHr": 78,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "08:25",
+      "type": "walk",
+      "title": "健走",
+      "distanceKm": 0.96,
+      "movingTimeSec": 738,
+      "elevationM": 4.0,
+      "avgHr": 110,
+      "source": "keep"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "07:54",
+      "type": "walk",
+      "title": "健走",
+      "distanceKm": 0.99,
+      "movingTimeSec": 718,
+      "elevationM": 2.0,
+      "avgHr": 100,
+      "source": "keep"
     }
   ],
   "checkins": [
