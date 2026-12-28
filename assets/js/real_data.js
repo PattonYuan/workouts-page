@@ -50822,6 +50822,17 @@ window.REALDATA = {
       "elevationM": 2,
       "avgHr": 100,
       "source": "coros"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "15:06",
+      "type": "hike",
+      "title": "Keep徒步",
+      "distanceKm": 4.33,
+      "movingTimeSec": 7633,
+      "elevationM": 209.0,
+      "avgHr": 111,
+      "source": "keep"
     }
   ],
   "checkins": [
