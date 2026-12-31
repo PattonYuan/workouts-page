@@ -50803,17 +50803,6 @@ window.REALDATA = {
     },
     {
       "date": "2026-12-25",
-      "time": "08:25",
-      "type": "walk",
-      "title": "绍兴市 健走",
-      "distanceKm": 0.96,
-      "movingTimeSec": 738,
-      "elevationM": 4,
-      "avgHr": 110,
-      "source": "coros"
-    },
-    {
-      "date": "2026-12-25",
       "time": "07:54",
       "type": "walk",
       "title": "绍兴市 健走",
@@ -50824,37 +50813,92 @@ window.REALDATA = {
       "source": "coros"
     },
     {
+      "date": "2026-12-25",
+      "time": "08:25",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.96,
+      "movingTimeSec": 738,
+      "elevationM": 4,
+      "avgHr": 110,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "15:15",
+      "type": "workout",
+      "title": "羽毛球",
+      "distanceKm": 0.0,
+      "movingTimeSec": 10694,
+      "elevationM": 0,
+      "avgHr": 132,
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "14:23",
+      "type": "moto",
+      "title": "绍兴市 摩托骑行",
+      "distanceKm": 17.1,
+      "movingTimeSec": 2380,
+      "elevationM": 104,
+      "avgHr": 93,
+      "source": "coros"
+    },
+    {
       "date": "2026-12-27",
       "time": "15:06",
       "type": "hike",
-      "title": "Keep徒步",
+      "title": "绍兴市 西天竺徒步",
       "distanceKm": 4.33,
       "movingTimeSec": 7633,
-      "elevationM": 209.0,
+      "elevationM": 209,
       "avgHr": 111,
-      "source": "keep"
+      "source": "coros"
     },
     {
       "date": "2026-12-28",
       "time": "11:56",
       "type": "walk",
-      "title": "健走",
+      "title": "绍兴市 健走",
       "distanceKm": 1.25,
       "movingTimeSec": 1090,
-      "elevationM": 9.0,
+      "elevationM": 9,
       "avgHr": 107,
-      "source": "keep"
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "23:32",
+      "type": "workout",
+      "title": "室内有氧",
+      "distanceKm": 0.0,
+      "movingTimeSec": 647,
+      "elevationM": 0,
+      "avgHr": 92,
+      "source": "coros"
     },
     {
       "date": "2026-12-30",
       "time": "18:59",
       "type": "walk",
-      "title": "健走",
+      "title": "绍兴市 健走",
       "distanceKm": 1.25,
-      "movingTimeSec": 987,
-      "elevationM": 2.0,
+      "movingTimeSec": 986,
+      "elevationM": 2,
       "avgHr": 108,
-      "source": "keep"
+      "source": "coros"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "21:25",
+      "type": "walk",
+      "title": "绍兴市 健走",
+      "distanceKm": 0.98,
+      "movingTimeSec": 844,
+      "elevationM": 2,
+      "avgHr": 103,
+      "source": "coros"
     }
   ],
   "checkins": [

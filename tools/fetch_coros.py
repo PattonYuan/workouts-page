@@ -144,17 +144,28 @@ class Coros:
             if not file_url:
                 return None
             # 以 labelId 命名，保证增量同步时按活动去重（幂等）
+            # 原子写：FIT 与侧车 meta 都先落 .tmp，两者齐备后再 rename 发布，
+            # 避免下载中断留下半截 FIT 或缺 meta 卡死后续 sync_fit.py 全量解析。
             path = os.path.join(folder, f"{label_id}.fit")
-            async with self.req.stream("GET", file_url) as resp:
-                resp.raise_for_status()
-                async with aiofiles.open(path, "wb") as f:
-                    async for chunk in resp.aiter_bytes():
-                        await f.write(chunk)
-            # 侧车元数据：高驰 sportType + 活动名，供 sync_fit.py 正确分类/命名
-            meta = {"sportType": sport_type, "name": name or ""}
-            async with aiofiles.open(path + ".meta.json", "w", encoding="utf-8") as mf:
-                await mf.write(json.dumps(meta, ensure_ascii=False))
-            return label_id
+            tmp_path = path + ".tmp"
+            meta_tmp = path + ".meta.json.tmp"
+            try:
+                async with self.req.stream("GET", file_url) as resp:
+                    resp.raise_for_status()
+                    async with aiofiles.open(tmp_path, "wb") as f:
+                        async for chunk in resp.aiter_bytes():
+                            await f.write(chunk)
+                # 侧车元数据：高驰 sportType + 活动名，供 sync_fit.py 正确分类/命名
+                meta = {"sportType": sport_type, "name": name or ""}
+                async with aiofiles.open(meta_tmp, "w", encoding="utf-8") as mf:
+                    await mf.write(json.dumps(meta, ensure_ascii=False))
+                os.replace(tmp_path, path)
+                os.replace(meta_tmp, path + ".meta.json")
+                return label_id
+            finally:
+                for p in (tmp_path, meta_tmp):
+                    if os.path.exists(p):
+                        os.remove(p)
         except Exception as e:
             print(f"  ⚠️  下载 {label_id}(sportType={sport_type}) 失败: {e}")
             return None
@@ -169,6 +180,25 @@ async def run(out_dir):
     await c.login()
     acts = await c.fetch_activities()
     print(f"高驰账号共有 {len(acts)} 个活动；本地已存在 {len(existing)} 个")
+
+    # 自愈历史中断残留：FIT 存在但缺 .meta.json 会让 sync_fit.py 防呆直接退出，
+    # 用 API 返回的 sportType/name 补写；若 API 已无此活动则删除残缺 FIT 后重下。
+    act_map = {lid: (st, nm) for lid, st, nm in acts}
+    for lid in sorted(existing):
+        meta_path = os.path.join(out_dir, f"{lid}.fit.meta.json")
+        if os.path.exists(meta_path):
+            continue
+        if lid in act_map:
+            st, nm = act_map[lid]
+            tmp = meta_path + ".tmp"
+            async with aiofiles.open(tmp, "w", encoding="utf-8") as mf:
+                await mf.write(json.dumps({"sportType": st, "name": nm or ""}, ensure_ascii=False))
+            os.replace(tmp, meta_path)
+            print(f"🔧 补写缺失侧车元数据 {lid}（sportType={st}, name={nm}）")
+        else:
+            os.remove(os.path.join(out_dir, f"{lid}.fit"))
+            existing.discard(lid)
+            print(f"🧹 删除无对应活动的残缺 FIT {lid}")
 
     todo = [(lid, st, nm) for lid, st, nm in acts if lid not in existing]
     if not todo:

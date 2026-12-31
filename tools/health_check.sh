@@ -15,6 +15,10 @@
 # ============================================================================
 set -u
 
+# launchd 看门狗默认 PATH 只有 /usr/bin:/bin:/usr/sbin:/sbin，
+# 找不到 /opt/homebrew/bin/gh 会误报 gh_auth FAIL 与 pages_deploy WARN（并弹失败通知）。
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 PROJ="/Users/yuanpengtao/WorkBuddy/Personal/workouts-page"
 PY="/Users/yuanpengtao/opt/anaconda3/bin/python"
 LOG="$PROJ/logs/health_check.log"
