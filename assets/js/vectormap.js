@@ -170,6 +170,9 @@
         'fill-opacity': opts.fillOpacity != null ? opts.fillOpacity : 1,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
+        // 轨迹 stroke-width 以屏幕像素计：否则聚焦单个城市时 viewBox 变小，
+        // 2~3.5 个「度」的线宽会放大成上千像素，把整张地图糊成色块。
+        'vector-effect': 'non-scaling-stroke',
         class: opts.cls || '',
       });
       if (opts.data) p.dataset.gv = opts.data;
@@ -239,10 +242,11 @@
       return [[...unproject(x, y)], [...unproject(x + w, y + h)]];
     }
 
-    fitBox(box, pad) {
+    fitBox(box, pad, minSpan) {
       const p = pad || 0.12;
-      const w = Math.max(box[2] * (1 + p), 0.6);
-      const h = Math.max(box[3] * (1 + p), 0.4);
+      // minSpan 控制最小视野：全图用 0.6/0.4 防单点过放，巡游聚焦城市传更小值
+      const w = Math.max(box[2] * (1 + p), minSpan != null ? minSpan : 0.6);
+      const h = Math.max(box[3] * (1 + p), minSpan != null ? minSpan : 0.4);
       const cx = box[0] + box[2] / 2, cy = box[1] + box[3] / 2;
       // 保持容器宽高比，避免路径被拉伸
       const ratio = (this.el.clientWidth || 800) / (this.el.clientHeight || 500);
@@ -251,18 +255,26 @@
       return [cx - bw / 2, cy - bh / 2, bw, bh];
     }
 
+    // 等比限制最大视野，避免把宽高比压成正方形导致地图变形
+    _capSpan(target, maxSpan) {
+      if (!maxSpan || target[2] <= maxSpan) return target;
+      const k = maxSpan / target[2];
+      return [
+        target[0] + target[2] * (1 - k) / 2,
+        target[1] + target[3] * (1 - k) / 2,
+        target[2] * k,
+        target[3] * k,
+      ];
+    }
+
     fitBounds(latlngs, opts) {
       opts = opts || {};
       const pts = ptsOf(latlngs);
       if (!pts.length) return;
-      const target = this.fitBox(boxOf(pts), opts.padding != null ? opts.padding : 0.12);
-      if (opts.maxSpan && target[2] > opts.maxSpan) {
-        const cx = target[0] + target[2] / 2, cy = target[1] + target[3] / 2;
-        target[0] = cx - opts.maxSpan / 2;
-        target[2] = opts.maxSpan;
-        target[1] = cy - opts.maxSpan / 2;
-        target[3] = opts.maxSpan;
-      }
+      const target = this._capSpan(
+        this.fitBox(boxOf(pts), opts.padding != null ? opts.padding : 0.12, opts.minSpan),
+        opts.maxSpan
+      );
       if (opts.animate) this.flyToBox(target, opts.duration || 700);
       else { this.stopAnim(); this.box = target; this._apply(); }
     }
@@ -302,11 +314,10 @@
       opts = opts || {};
       const pts = ptsOf(latlngs);
       if (!pts.length) return;
-      let target = this.fitBox(boxOf(pts), opts.padding != null ? opts.padding : 0.35);
-      if (opts.maxSpan && target[2] > opts.maxSpan) {
-        const cx = target[0] + target[2] / 2, cy = target[1] + target[3] / 2;
-        target = [cx - opts.maxSpan / 2, cy - opts.maxSpan / 2, opts.maxSpan, opts.maxSpan];
-      }
+      const target = this._capSpan(
+        this.fitBox(boxOf(pts), opts.padding != null ? opts.padding : 0.35, opts.minSpan),
+        opts.maxSpan
+      );
       this.flyToBox(target, opts.duration || 1000);
     }
 

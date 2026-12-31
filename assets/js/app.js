@@ -1140,7 +1140,7 @@
     if (typeof window.REAL_PROVINCEGEO !== 'undefined' || _provLoading) return;
     _provLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_provincegeo.js?v=20261231b';
+    s.src = 'assets/js/real_provincegeo.js?v=20270101a';
     s.onload = () => { _provLoading = false; drawProvinceBase(); };
     s.onerror = () => { _provLoading = false; };
     document.head.appendChild(s);
@@ -1172,6 +1172,7 @@
     map = new window.GeoView(el);
     map.onDrag = () => { if (tourPlaying) stopTour(true); };
     loadProvinceGeo();
+    loadCityGeo();   // 提前预载城市边界，供 City Tour 精确按真实行政边界分站
   }
 
   function drawTracksOnMap() {
@@ -1203,7 +1204,9 @@
       mapTrackRefs.push({ act: a, layer, color, popup });
       a.track.forEach((p) => allPts.push(p));
     });
-    if (allPts.length) map.fitBounds(allPts, { padding: 0.08, maxSpan: 1.5 });
+    // 轨迹跨多省（南北约 11° 投影跨度），maxSpan 不能卡在 1.5°，
+    // 否则等比缩放后只能看到局部空白；按全部轨迹自适应并保留周边省界。
+    if (allPts.length) map.fitBounds(allPts, { padding: 0.12, maxSpan: 40 });
   }
 
   function renderMap() {
@@ -1257,16 +1260,31 @@
   }
 
   /* ----------------------------- 城市巡游 ----------------------------- */
-  // 复用足迹地图的城市识别（fpCityFor），但巡游基于当前地图可见的轨迹，
-  // 因此自动跟随年份/类型筛选；按该城市首次运动日期排序，形成一条足迹时间线。
+  // 优先用真实城市边界（REAL_CITYGEO）判定归属；未命中回退足迹锚点；
+  // 仍未命中按 0.5° 网格合并，避免每个离散轨迹点都变成「1 次运动」的碎片站。
+  // 巡游基于当前地图可见的轨迹，因此自动跟随年份/类型筛选；
+  // 按该城市首次运动日期排序，形成一条足迹时间线。
+  function tourCityFor(lat, lng) {
+    const geo = window.REAL_CITYGEO;
+    if (geo && geo.features) {
+      for (const f of geo.features) {
+        if (pointInGeometry(lng, lat, f.geometry)) {
+          const zh = f.properties.name;
+          return { zh, en: cityNameEn(zh) };
+        }
+      }
+    }
+    return fpCityFor(lat, lng);
+  }
+
   function buildTourStops() {
     const grid = new Map();
     mapTrackRefs.forEach((ref) => {
       const a = ref.act;
       if (!a.track || a.track.length < 2) return;
       const la = a.track[0][0], lo = a.track[0][1];
-      const city = fpCityFor(la, lo);
-      const key = city ? city.zh : `${la.toFixed(1)},${lo.toFixed(1)}`;
+      const city = tourCityFor(la, lo);
+      const key = city ? 'c:' + city.zh : `spot:${Math.floor(la * 2)}:${Math.floor(lo * 2)}`;
       let s = grid.get(key);
       if (!s) {
         s = { city, lat: 0, lng: 0, n: 0, first: a.date, refs: [] };
@@ -1341,7 +1359,7 @@
     const pts = [];
     stop.refs.forEach((r) => { if (r.act.track) r.act.track.forEach((p) => pts.push(p)); });
     map.flyTo(pts.length ? pts : [[stop.lat, stop.lng]], {
-      padding: 0.25, maxSpan: 1.5, duration: 1000,
+      padding: 0.25, minSpan: 0.06, maxSpan: 1.5, duration: 1000,
     });
     writeTourStatus(
       t('tourStatus')
@@ -1352,13 +1370,7 @@
     tourTimer = setTimeout(tourStep, 3000);
   }
 
-  function toggleTour() {
-    if (tourPlaying) {           // 暂停（保留进度）
-      if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
-      tourPlaying = false;
-      setTourBtn(false);
-      return;
-    }
+  function startTour() {
     if (!map) return;
     if (!tourStops.length) {     // 首次/上次已结束 → 重建
       tourStops = buildTourStops();
@@ -1368,6 +1380,22 @@
     tourPlaying = true;
     setTourBtn(true);
     tourStep();
+  }
+
+  function toggleTour() {
+    if (tourPlaying) {           // 暂停（保留进度）
+      if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+      tourPlaying = false;
+      setTourBtn(false);
+      return;
+    }
+    if (!map) return;
+    if (typeof window.REAL_CITYGEO === 'undefined') {
+      writeTourStatus(t('fpLoadingGeo'));
+      loadCityGeo(() => { if (!tourPlaying && !tourStops.length) startTour(); });
+      return;
+    }
+    startTour();
   }
 
   function bindTour() {
@@ -1626,13 +1654,31 @@
   }
 
   // 城市边界脚本懒加载（自动反查生成，与 real_tracks.js 同款异步注入）
-  function loadCityGeo() {
-    if (typeof window.REAL_CITYGEO !== 'undefined' || _fpGeoLoading) return;
+  let _fpGeoCallbacks = [];
+  function loadCityGeo(onReady) {
+    if (typeof window.REAL_CITYGEO !== 'undefined') {
+      if (onReady) onReady();
+      return;
+    }
+    if (_fpGeoLoading) {
+      if (onReady) _fpGeoCallbacks.push(onReady);
+      return;
+    }
+    if (onReady) _fpGeoCallbacks.push(onReady);
     _fpGeoLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_citygeo.js?v=20261231b';
-    s.onload = () => { _fpGeoLoading = false; drawFootprint(); };
-    s.onerror = () => { _fpGeoLoading = false; console.warn('real_citygeo.js 加载失败，城市热度模式不可用'); };
+    s.src = 'assets/js/real_citygeo.js?v=20270101a';
+    s.onload = () => {
+      _fpGeoLoading = false;
+      drawFootprint();
+      const cbs = _fpGeoCallbacks; _fpGeoCallbacks = [];
+      cbs.forEach((fn) => { try { fn(); } catch (e) { console.warn(e); } });
+    };
+    s.onerror = () => {
+      _fpGeoLoading = false;
+      _fpGeoCallbacks = [];
+      console.warn('real_citygeo.js 加载失败，城市热度模式不可用');
+    };
     document.head.appendChild(s);
   }
 
@@ -1932,7 +1978,7 @@
     }
     _tracksLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_tracks.js?v=20261231b';
+    s.src = 'assets/js/real_tracks.js?v=20270101a';
     s.onload = () => { if (hydrateTracks()) redrawTrackViews(); };
     s.onerror = () => console.warn('real_tracks.js 加载失败，轨迹墙/地图将显示占位图');
     document.head.appendChild(s);
