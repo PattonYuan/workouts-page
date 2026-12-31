@@ -76,12 +76,21 @@
   /* ------------------- 活动标题中英翻译 ------------------- */
   // 导入的 Coros/Keep 标题多为中文（如「深圳市 跑步」「7k轻松跑」），
   // 英文模式下尽量翻译；已为英文/缩写（如 E60+6ST、LSD）则原样保留。
+  // 城市英文名：覆盖 real_citygeo 全部 31 个城市边界 + FOOTPRINT_CITIES 锚点，
+  // 地图城市标签（cityNameEn）与活动标题英译共用；新增城市边界时请同步补此表。
   const CITY_EN = {
-    '深圳市': 'Shenzhen', '河南省': 'Henan', '广州市': 'Guangzhou', '长沙市': 'Changsha',
-    '新乡市': 'Xinxiang', '清远市': 'Qingyuan', '绍兴市': 'Shaoxing', '杭州市': 'Hangzhou',
-    '香港特别行政区': 'Hong Kong', '香港': 'Hong Kong',
-    '北京市': 'Beijing', '上海市': 'Shanghai', '东莞市': 'Dongguan', '惠州市': 'Huizhou',
-    '珠海市': 'Zhuhai', '佛山市': 'Foshan', '中山市': 'Zhongshan', '宁波市': 'Ningbo',
+    '北京市': 'Beijing', '大连市': 'Dalian', '上海市': 'Shanghai', '杭州市': 'Hangzhou',
+    '宁波市': 'Ningbo', '嘉兴市': 'Jiaxing', '绍兴市': 'Shaoxing', '南昌市': 'Nanchang',
+    '青岛市': 'Qingdao', '新乡市': 'Xinxiang', '南阳市': 'Nanyang', '驻马店市': 'Zhumadian',
+    '济源市': 'Jiyuan', '黄石市': 'Huangshi', '长沙市': 'Changsha',
+    '湘西土家族苗族自治州': 'Xiangxi', '广州市': 'Guangzhou', '深圳市': 'Shenzhen',
+    '珠海市': 'Zhuhai', '佛山市': 'Foshan', '清远市': 'Qingyuan', '东莞市': 'Dongguan',
+    '南宁市': 'Nanning', '北海市': 'Beihai', '百色市': 'Baise', '崇左市': 'Chongzuo',
+    '黔南布依族苗族自治州': 'Qiannan', '嘉峪关市': 'Jiayuguan', '西宁市': 'Xining',
+    '海南藏族自治州': 'Hainan Tibetan Prefecture',
+    '香港特别行政区': 'Hong Kong, China', '香港': 'Hong Kong, China',
+    '澳门特别行政区': 'Macao, China', '澳门': 'Macao, China',
+    '河南省': 'Henan', '惠州市': 'Huizhou', '中山市': 'Zhongshan',
   };
   const SPORT_EN = {
     '徒步': 'Hike', '跑步': 'Run', '健走': 'Walk', '步行': 'Walk', '行走': 'Walk',
@@ -1140,7 +1149,7 @@
     if (typeof window.REAL_PROVINCEGEO !== 'undefined' || _provLoading) return;
     _provLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_provincegeo.js?v=20270101a';
+    s.src = 'assets/js/real_provincegeo.js?v=20270101b';
     s.onload = () => { _provLoading = false; drawProvinceBase(); };
     s.onerror = () => { _provLoading = false; };
     document.head.appendChild(s);
@@ -1585,13 +1594,14 @@
     return false;
   }
 
-  // 城市英文名：real_citygeo 的 name 是中文（"绍兴市"/"香港特别行政区"），
-  // 用 FOOTPRINT_CITIES 的 zh 前缀匹配转 en，失败则去后缀用中文
+  // 城市英文名：优先精确查 CITY_EN（覆盖 real_citygeo 全部城市边界），
+  // 再回退 FOOTPRINT_CITIES 前缀匹配；避免驻马店/南昌等未收录锚点的城市在英文模式显示中文。
   function cityNameEn(zhName) {
+    if (typeof CITY_EN !== 'undefined' && CITY_EN[zhName]) return CITY_EN[zhName];
     for (const c of FOOTPRINT_CITIES) {
       if (zhName.startsWith(c.zh)) return c.en;
     }
-    return zhName.replace(/(特别行政区|自治区|市|县|盟)$/, '');
+    return zhName.replace(/(特别行政区|自治区|自治州|市|县|盟)$/, '');
   }
 
   // 城市热度聚合：{ byAd: Map(adcode -> agg), maxN, feats }
@@ -1667,7 +1677,7 @@
     if (onReady) _fpGeoCallbacks.push(onReady);
     _fpGeoLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_citygeo.js?v=20270101a';
+    s.src = 'assets/js/real_citygeo.js?v=20270101b';
     s.onload = () => {
       _fpGeoLoading = false;
       drawFootprint();
@@ -1978,7 +1988,7 @@
     }
     _tracksLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_tracks.js?v=20270101a';
+    s.src = 'assets/js/real_tracks.js?v=20270101b';
     s.onload = () => { if (hydrateTracks()) redrawTrackViews(); };
     s.onerror = () => console.warn('real_tracks.js 加载失败，轨迹墙/地图将显示占位图');
     document.head.appendChild(s);
