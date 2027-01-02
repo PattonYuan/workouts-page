@@ -1149,7 +1149,7 @@
     if (typeof window.REAL_PROVINCEGEO !== 'undefined' || _provLoading) return;
     _provLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_provincegeo.js?v=20270101b';
+    s.src = 'assets/js/real_provincegeo.js?v=20270102a';
     s.onload = () => { _provLoading = false; drawProvinceBase(); };
     s.onerror = () => { _provLoading = false; };
     document.head.appendChild(s);
@@ -1677,7 +1677,7 @@
     if (onReady) _fpGeoCallbacks.push(onReady);
     _fpGeoLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_citygeo.js?v=20270101b';
+    s.src = 'assets/js/real_citygeo.js?v=20270102a';
     s.onload = () => {
       _fpGeoLoading = false;
       drawFootprint();
@@ -1988,7 +1988,7 @@
     }
     _tracksLoading = true;
     const s = document.createElement('script');
-    s.src = 'assets/js/real_tracks.js?v=20270101b';
+    s.src = 'assets/js/real_tracks.js?v=20270102a';
     s.onload = () => { if (hydrateTracks()) redrawTrackViews(); };
     s.onerror = () => console.warn('real_tracks.js 加载失败，轨迹墙/地图将显示占位图');
     document.head.appendChild(s);
